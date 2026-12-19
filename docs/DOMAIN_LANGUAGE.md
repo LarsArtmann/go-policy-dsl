@@ -473,13 +473,13 @@ comments, not by the type system. Contributors adding a new method should pick
 the form that matches its semantics so the convention stays predictable at
 call sites.
 
-| Prefix / form                 | Semantics                                 | Examples                                                                                                                                                  |
-| ----------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `With<X>(...)`                | **Set / replace** the field wholesale     | `WithSeverity`, `WithCategory`, `WithDescription`, `WithAlternatives(...Replacement)`, `WithAlternativeStrings(...string)`, `WithCVEs(...CVE)`            |
+| Prefix / form                 | Semantics                                 | Examples                                                                                                                                                                    |
+| ----------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `With<X>(...)`                | **Set / replace** the field wholesale     | `WithSeverity`, `WithCategory`, `WithDescription`, `WithAlternatives(...Replacement)`, `WithAlternativeStrings(...string)`, `WithCVEs(...CVE)`                              |
 | Bare verb / noun (`<X>(...)`) | **Append** to a slice field               | `ImportPatterns`, `GoModPatterns`, `ExcludeIfContains`, `ExcludeIfTransitiveFrom`, `RequireIfContains`, `WhenAnyPresent`, `RequiresCompanion`, `Suggest`, `SuggestExplicit` |
-| `DetectVia(d)`                | **Replace** the whole `Detection` struct  | —                                                                                                                                                         |
-| `As<X>()`                     | **Set** a mode flag                       | `AsCompanionOnly` (sets `ModeCompanionOnly`)                                                                                                              |
-| `Spec()`                      | **Terminate** the chain, return the value | —                                                                                                                                                         |
+| `DetectVia(d)`                | **Replace** the whole `Detection` struct  | —                                                                                                                                                                           |
+| `As<X>()`                     | **Set** a mode flag                       | `AsCompanionOnly` (sets `ModeCompanionOnly`)                                                                                                                                |
+| `Spec()`                      | **Terminate** the chain, return the value | —                                                                                                                                                                           |
 
 > **Exceptions:** `Because(reason)` and `VersionRange(min, max)` are bare verbs
 > that **set** (not append), breaking the "bare = append" pattern. They predate

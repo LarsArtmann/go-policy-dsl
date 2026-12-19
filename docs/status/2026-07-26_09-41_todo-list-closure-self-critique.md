@@ -32,17 +32,17 @@ decision. The code is better; the discipline was leaky again.
 
 ## a) FULLY DONE ✅
 
-| # | Item                                                                                                                     | Evidence                                                                                                              |
-| - | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| 1 | T2: replaced lying `CompanionOnly bool` with typed `Mode` (`ModeBan`/`ModeCompanionOnly`)                                | `policy.go:107-162`; `Ban()` sets `ModeBan`, `AsCompanionOnly()` sets `ModeCompanionOnly`                             |
-| 2 | T4: `Alternatives []string` → `[]Replacement` (full Replacement stored, no `Reason` loss)                                | `policy.go:142`; `Suggest`/`WithAlternatives` retyped; `equalReplacements` helper added                               |
+| # | Item                                                                                                                 | Evidence                                                                                                                    |
+| - | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1 | T2: replaced lying `CompanionOnly bool` with typed `Mode` (`ModeBan`/`ModeCompanionOnly`)                            | `policy.go:107-162`; `Ban()` sets `ModeBan`, `AsCompanionOnly()` sets `ModeCompanionOnly`                                   |
+| 2 | T4: `Alternatives []string` → `[]Replacement` (full Replacement stored, no `Reason` loss)                            | `policy.go:142`; `Suggest`/`WithAlternatives` retyped; `equalReplacements` helper added                                     |
 | 3 | T3: branded `CVE` type + `NewCVE`/~~`MustCVE`~~ done at 8ef645f validating `CVE-YYYY-NNNN`, `ErrInvalidCVE` sentinel | `cve.go`, `cve_test.go` (12 invalid cases, 4 valid, sentinel-wrap, ~~panic~~ done at 8ef645f (panic test removed), Example) |
-| 4 | T5: `SuggestExplicit(r)` — no-magic append (no `Description` derivation) + 2 contract tests                              | `builder.go`; `TestBuilder_SuggestExplicit_NoDescriptionDerivation`, `..._MixedWithSuggest`                           |
-| 5 | T1: `FuzzBuilder_PatternsOpaque` pinning "patterns are opaque strings" contract (3.1M execs PASS)                        | `builder_fuzz_test.go` (7 seeds; every pattern entry point round-trips any string)                                    |
-| 6 | T6: `Require` decided **NO** (YAGNI, no consumer need) and documented                                                    | `ROADMAP.md` "Decided against" section                                                                                |
-| 7 | T7: verified blocked-on-external directly (`go.mod` + `rg --include=*.go` = zero imports)                                | `TODO_LIST.md` annotated with ADR 0006 + the cutover status reports as evidence                                       |
-| 8 | Six docs synced: CHANGELOG, FEATURES, DOMAIN_LANGUAGE, AGENTS, README, ROADMAP, TODO_LIST                                | all BREAKING entries + Added entries; stale `Validate() error` corrected to typed return                              |
-| 9 | Full gate green at the end: build / vet / `test -race` / `golangci-lint run` / `golangci-lint fmt`                       | 0 issues; `fmt` no drift                                                                                              |
+| 4 | T5: `SuggestExplicit(r)` — no-magic append (no `Description` derivation) + 2 contract tests                          | `builder.go`; `TestBuilder_SuggestExplicit_NoDescriptionDerivation`, `..._MixedWithSuggest`                                 |
+| 5 | T1: `FuzzBuilder_PatternsOpaque` pinning "patterns are opaque strings" contract (3.1M execs PASS)                    | `builder_fuzz_test.go` (7 seeds; every pattern entry point round-trips any string)                                          |
+| 6 | T6: `Require` decided **NO** (YAGNI, no consumer need) and documented                                                | `ROADMAP.md` "Decided against" section                                                                                      |
+| 7 | T7: verified blocked-on-external directly (`go.mod` + `rg --include=*.go` = zero imports)                            | `TODO_LIST.md` annotated with ADR 0006 + the cutover status reports as evidence                                             |
+| 8 | Six docs synced: CHANGELOG, FEATURES, DOMAIN_LANGUAGE, AGENTS, README, ROADMAP, TODO_LIST                            | all BREAKING entries + Added entries; stale `Validate() error` corrected to typed return                                    |
+| 9 | Full gate green at the end: build / vet / `test -race` / `golangci-lint run` / `golangci-lint fmt`                   | 0 issues; `fmt` no drift                                                                                                    |
 
 ---
 
