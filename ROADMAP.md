@@ -101,6 +101,15 @@ declares what a policy IS; the consumer validates domain fitness. Expanding
 first consumer migrates and the real required-field set is known. See
 `FEATURES.md` "Domain validation in `Validate()`".
 
+### Exclusive version bounds (raw idea)
+
+`VersionRange` is inclusive-only: "ban strictly below 2.0.0" needs the
+`1.999.999` hack. A `BeforeVersion`/`AfterVersion` pair (or an
+inclusivity-flagged `Bound` type) would close the expressive gap. Silently
+lost from this file in the 2026-08-08 ROADMAP rewrite (aa08b95) despite the
+2026-07-26_07-47 resolution recording it as "documented in ROADMAP.md" —
+re-entered 2026-12-19 after the docs-health audit caught the break.
+
 ### Decided against: a `Require(name)` builder
 
 A distinct "required library" policy type (`Require(...)`) was considered
@@ -141,7 +150,8 @@ consumer updates. SBOM generation on release is the companion raw idea —
 niche for a stdlib-only module, but cheap to bolt onto the same workflow.
 Tracking: TODO_LIST [T22] (release automation incl. Latest-flag + CHANGELOG
 drift guard; motivated by the v0.4.0 release shipping an auto-generated body
-with v0.3.0 left as Latest, fixed manually 2026-12-19).
+with v0.3.0 left as Latest, fixed manually 2026-12-19). Companion raw idea: a
+`ModuleVersion` const + `-ldflags` injection for version introspection.
 
 ### Public presence
 
@@ -159,6 +169,12 @@ urgency until adoption widens beyond library-policy.
 Consider the LarsArtmann Astro + Starlight + Firebase Hosting pattern for a
 public docs site (sibling SDK libraries use it). Low urgency until adoption
 widens; pkg.go.dev + README cover the current audience.
+
+### Docs-render hygiene (raw ideas)
+
+A periodic `go doc -all` review pass for exported-symbol spelling/readability,
+and a version compatibility table (Go version → library version) in the
+README once the Go requirement starts moving between majors.
 
 ### `Severity` ↔ `finding.Severity` bridge examples
 
@@ -183,7 +199,10 @@ signal even without enforcement.
 
 Raw ideas, not committed: add `govulncheck` (periodic or per-PR), test
 coverage reporting with a threshold gate, a Go versions matrix, `actionlint`
-to catch malformed workflow YAML, and `dependency-review-action` on PRs
-(low value while the module holds zero dependencies). The current CI is fast
+to catch malformed workflow YAML, `dependency-review-action` on PRs
+(low value while the module holds zero dependencies), an explicit
+`GOWORK=off`/`GOTOOLCHAIN` CI env, and `go-structure-linter --exclude
+root-package-files,internal-directory` wiring to silence the two documented
+SDK false-positives at the CLI level. The current CI is fast
 (37s quality gate via `golangci-lint-action`) and green; these are polish, not
 gaps.
