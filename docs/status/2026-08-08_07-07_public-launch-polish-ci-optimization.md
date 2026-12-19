@@ -116,7 +116,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 
 ### CI / infrastructure
 
-5. Monitor for `golangci-lint-action` Node.js 20 → 24 fix (upstream)
+5. ~~Monitor for `golangci-lint-action` Node.js 20 → 24 fix (upstream)~~ done at `44db606`
 6. Consider adding `govulncheck` job to CI (stdlib-only, but deps-of-deps matter downstream)
 7. Consider adding test-coverage reporting (`go test -cover` + threshold gate)
 8. Consider adding a Go versions matrix to the quality-gate job (at minimum: 1.26.x)
@@ -128,18 +128,18 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 
 12. Verify `docs/DOMAIN_LANGUAGE.md` doesn't contain stale API references (e.g., `GoVersionRange`, `Must*` functions, `CompanionOnly bool`)
 13. Verify no other doc claims `VersionRange` panics (grep found CONTRIBUTING.md this session — check the rest)
-14. Do a strict CHANGELOG ↔ release body consistency pass
+14. ~~Do a strict CHANGELOG ↔ release body consistency pass~~ done — v0.4.0 GitHub release body unified with CHANGELOG [0.4.0] via gh release edit 2026-12-19; v0.1.0-v0.3.0 verified accepted (06-57 report section b)
 15. Verify FEATURES.md doesn't claim anything contradicted by the corrected CHANGELOG
-16. Check if TODO_LIST.md harvest log `[Unreleased]` references should be `[0.3.0]`
-17. Consider adding `WithAlternativeStrings` to the README API table or documenting why it's excluded
+16. ~~Check if TODO_LIST.md harvest log `[Unreleased]` references should be `[0.3.0]`~~ done — TODO_LIST rebuilt without any [Unreleased] harvest log (2026-08-08 16-01 pass; rebuilt again 2026-12-19)
+17. ~~Consider adding `WithAlternativeStrings` to the README API table or documenting why it's excluded~~ done — WithAlternativeStrings is in the README Builder-methods table (README.md)
 
 ### Public presence
 
 18. Verify `go get github.com/larsartmann/go-policy-dsl@v0.3.0` works from a clean environment
-19. Consider adding the repo to awesome-go or similar curated lists
+19. Consider adding the repo to awesome-go or similar curated lists **→ ROADMAP "Public presence" section (awesome-go, curated lists)**
 20. Consider writing a blog post or announcement for the public launch
 21. Consider adding the repo to the LarsArtmann org profile README (if one exists)
-22. Cross-link from sibling repos (go-error-family, go-output, etc.)
+22. Cross-link from sibling repos (go-error-family, go-output, etc.) **→ ROADMAP "Public presence" section (sibling repos cross-links)**
 23. Consider whether a docs website (Astro + Starlight) is worth setting up now
 24. Consider adding a code of conduct (`CODE_OF_CONDUCT.md`)
 
@@ -155,15 +155,15 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 29. Write a release checklist doc (verify CI green, CHANGELOG, tag diff, Latest flag)
 30. Consider automating release creation from CHANGELOG sections
 31. Consider whether v0.3.0 release notes should mention the CI fix (post-release fix)
-32. Consider whether a v0.3.1 patch release is warranted for the CONTRIBUTING.md fix and CI fix
+32. ~~Consider whether a v0.3.1 patch release is warranted for the CONTRIBUTING.md fix and CI fix~~ **Won't implement — superseded by v0.4.0 (2026-11-04), which shipped with both fixes present.**
 
 ### Cleanup
 
 33. Verify all badge links resolve on the public README (Go Reference, CI, License)
 34. Consider whether `docs/status/` historical reports should be visible on a public repo
-35. Check if any historical reports reference now-fixed issues in a misleading way
-36. Consider archiving or annotating old status reports
-37. Consider whether the empty-message commit `2c26518` needs documentation
+35. ~~Check if any historical reports reference now-fixed issues in a misleading way~~ done — 2026-07-26 batch annotated in the 16-01 docs-health pass; re-verified 2026-12-19 sweep
+36. Consider archiving or annotating old status reports **→ TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row**
+37. ~~Consider whether the empty-message commit `2c26518` needs documentation~~ **Won't implement — history rewrite forbidden; the empty daemon commit is documented in this report and the 05-38 report.**
 38. Consider adding a version compatibility table (Go version → library version)
 39. Consider whether CONTRIBUTING.md needs a section about the release process
 40. Consider whether the issue/PR templates are adequate for public consumers
@@ -171,7 +171,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 ### Consumer readiness
 
 41. Verify `library-policy` can actually `go get` this module now that it's public
-42. Prepare a migration plan for `library-policy` to adopt this SDK
+42. ~~Prepare a migration plan for `library-policy` to adopt this SDK~~ done at `2cf19b4`
 43. Consider whether `go-linter-sdk` adoption should be revisited
 44. Consider whether the ROADMAP v1.0.0 criteria need updating post-public-launch
 45. Consider whether a "used by" section should be added once consumers adopt
@@ -181,7 +181,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 46. Add `SECURITY.md` to `.github/` directory (GitHub convention) instead of repo root
 47. Consider adding `govulncheck` as a periodic scheduled job
 48. Consider adding dependency-review-action for PRs
-49. Consider adding SBOM generation on release
+49. Consider adding SBOM generation on release **→ ROADMAP "Release automation" section (SBOM generation on release)**
 50. Consider whether the `dependabot.yml` covers the right ecosystems (currently only `github-actions`)
 
 ---
