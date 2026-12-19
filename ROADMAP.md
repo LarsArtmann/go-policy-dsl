@@ -182,7 +182,8 @@ signal even without enforcement.
 ### CI hardening ideas
 
 Raw ideas, not committed: add `govulncheck` (periodic or per-PR), test
-coverage reporting with a threshold gate, a Go versions matrix, and
-`actionlint` to catch malformed workflow YAML. The current CI is fast (37s
-quality gate via `golangci-lint-action`) and green; these are polish, not
+coverage reporting with a threshold gate, a Go versions matrix, `actionlint`
+to catch malformed workflow YAML, and `dependency-review-action` on PRs
+(low value while the module holds zero dependencies). The current CI is fast
+(37s quality gate via `golangci-lint-action`) and green; these are polish, not
 gaps.
