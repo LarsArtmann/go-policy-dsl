@@ -13,7 +13,7 @@ term here disagrees with code, **code wins** and this file gets corrected.
 - [Core Concept](#core-concept)
 - [Policy Attributes](#policy-attributes)
 - [Detection](#detection)
-- [Suppression, Gating & Environment](#suppression--content-gating)
+- [Suppression & Content Gating](#suppression--content-gating)
 - [Remediation](#remediation)
 - [Companions](#companions)
 - [Version Constraints](#version-constraints)
