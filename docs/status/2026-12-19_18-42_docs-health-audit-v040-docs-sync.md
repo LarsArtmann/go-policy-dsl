@@ -180,8 +180,8 @@ flag was deliberate (see g.1).
 12. During the T26 sweep, re-verify every appendix's "tracked in TODO_LIST/ROADMAP" claim against the CURRENT files (the d.2 lesson, generalized).
 13. Verify `go get github.com/larsartmann/go-policy-dsl@v0.4.0` from a clean module (last verified for v0.3.0).
 14. Decide the docs/adr ghost citations: create 0001 (typed-Version) / panic-free ADRs or strip the citations during T26.
-15. Decide whether docs-maintenance sessions log a CHANGELOG entry (16-01 §g.1 precedent).
-16. Run `docs-gates freshness . --margins` proactively — see the near-bar token budget before rewriting any more report items.
+15. Decide whether docs-maintenance sessions log a CHANGELOG entry (16-01 §g.1 precedent). <!-- fresh:skip: owner policy question (see §g), not a trackable task -->
+16. Run `docs-gates freshness . --margins` proactively — see the near-bar token budget before rewriting any more report items. <!-- fresh:skip: process note for the next session, not a trackable task -->
 17. Wire the docs-gates battery into CI (or buildflow) so it runs without someone remembering it — today's red gates were found only because the session ran the tool by hand.
 18. Wire `erraudit` into CI as a hard gate (panic-free contract currently verified by hand + in-repo test only).
 19. `go-structure-linter --exclude root-package-files,internal-directory` wiring to silence the two documented false-positives at the CLI level.
