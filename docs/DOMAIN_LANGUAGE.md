@@ -396,7 +396,10 @@ so callers get both the structured bounds AND sentinel matching.
 ### ErrInvalidCVE
 
 Returned by `NewCVE(id)` when the string is not canonical `CVE-YYYY-NNNN`
-format. Wraps the offending value in the error message.
+format. Wraps the offending value in the error message. Validation is
+**syntactic only** — the DSL never phones home to MITRE, so a
+structurally-valid-but-unassigned ID like `CVE-9999-9999` validates clean (by
+design: a declarative DSL must not do lookups).
 
 ### ErrInvalidVersion
 
