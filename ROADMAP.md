@@ -11,7 +11,7 @@ Long-term direction and raw ideas — not commitments. Items graduate to
 The API is not yet stable. v1.0.0 is reached when **all** of these hold:
 
 1. ~~**First consumer shipped.**~~ **MET (2026-08-08).** `library-policy`
-   imports `github.com/larsartmann/go-policy-dsl` v0.3.0 directly (no local
+   imports `github.com/larsartmann/go-policy-dsl` v0.4.0 directly (no local
    copy). The API has been exercised by a real consumer.
 2. **Validation surface settled.** `Spec()` stays validation-free (returns
    exactly what was built); `Validate()` checks the version-range invariant.
@@ -42,10 +42,12 @@ marker.
 
 ### `library-policy` (shipped consumer)
 
-`library-policy` imports `github.com/larsartmann/go-policy-dsl` v0.3.0
+`library-policy` imports `github.com/larsartmann/go-policy-dsl` v0.4.0
 and has deleted its local `domain/policy/spec.go` copy. The migration is
 complete — the DSL's API was sufficient as-is, with no blocking gaps
-surfaced.
+surfaced. The consumer adopted `RequireIfContains` (v0.3.0) and
+`WhenAnyPresent` (v0.4.0, replacing its pre-DSL gate hack, see its
+ADR-0009).
 
 ### `go-linter-sdk` adoption (secondary consumer)
 
@@ -122,13 +124,12 @@ adopted the DSL and `go-linter-sdk` evaluates it. Check which values
 
 ### Go module proxy / GOPROXY visibility
 
-The repo is **public** and all three versions (v0.1.0–v0.3.0) are confirmed
+The repo is **public** and all four versions (v0.1.0–v0.4.0) are confirmed
 indexed on `proxy.golang.org`. pkg.go.dev renders the module page from the
-**latest tag** (v0.3.0), not HEAD — so the README served on pkg.go.dev is
-the v0.3.0-tagged version (includes a dead Go Report Card badge, different
-structure). The current HEAD README is the rewritten public-facing landing
-page. pkg.go.dev will self-correct on the next tag push; a manual re-index
-request is also possible but the next release tag is the clean path.
+**latest tag** — it now serves v0.4.0, whose tagged README is the current
+public-facing landing page (the earlier stale-README window is closed as of
+the v0.4.0 tag, 2026-11-04). A stale page can only reappear if HEAD drifts
+from the newest tag; the next release tag is always the clean path.
 
 ### Release automation
 
