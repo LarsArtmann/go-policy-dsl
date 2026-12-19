@@ -32,7 +32,7 @@ Library governance policies — "don't use gorm, use sqlc", "if you depend on sa
 go get github.com/larsartmann/go-policy-dsl
 ```
 
-Requires Go 1.26+. **Zero dependencies** — stdlib only, so any tool can adopt it without pulling in a framework.
+Requires Go 1.27+. **Zero dependencies** — stdlib only, so any tool can adopt it without pulling in a framework.
 
 ---
 
@@ -95,6 +95,21 @@ var NetHTTPServerOnly = policydsl.Ban("net/http").
 
 `RequireIfContains` is a content gate — when non-empty, the policy only fires if at least one declared string appears in the matched file content. The inverse of `ExcludeIfContains` (which suppresses when found). Use case: `net/http` is both a client and server package; `RequireIfContains` lets you declare "only fire for server code".
 
+### Combination rule (environment gate)
+
+```go
+var PostgresMigrationGuide = policydsl.Ban("gorm").
+    Because("projects that already run Postgres should use sqlc, not an ORM").
+    WhenAnyPresent("github.com/lib/pq", "github.com/jackc/pgx"). // only where Postgres is present
+    Suggest(policydsl.NewReplacement(
+        "github.com/yourorg/sqlc-queries",
+        "type-safe, compile-time-checked SQL",
+    )).
+    Spec()
+```
+
+`WhenAnyPresent` (added in v0.4.0) is an environment gate — when non-empty, the policy only applies when the scan context (the project) contains at least one of the listed module paths or signals. Unlike `RequireIfContains` (which gates on the matched file's content), it declares the ENVIRONMENT a policy is meant for: the "has B" half of a "has A + has B = use C" combination rule. Consumers evaluate it against project-level context such as go.mod content.
+
 ---
 
 ## API
@@ -125,6 +140,7 @@ var NetHTTPServerOnly = policydsl.Ban("net/http").
 | `GoModPatterns(p...)`              | Adds go.mod-path patterns                                        |
 | `ExcludeIfContains(p...)`          | Suppressions: if string appears, no violation                    |
 | `RequireIfContains(p...)`          | Content gate: policy only fires when at least one string appears |
+| `WhenAnyPresent(p...)`             | Environment gate: policy applies only where a signal is present  |
 | `ExcludeIfTransitiveFrom(libs...)` | Parent libs that justify transitive presence                     |
 | `WithDescription(desc)`            | Detailed description for reporting                               |
 | `Suggest(r)`                       | Adds a recommended replacement (full `Replacement`)              |
@@ -146,7 +162,7 @@ Method-naming convention: `With<X>` = set/replace the field wholesale; bare `<X>
 | `Severity`      | `SeverityCritical` / `SeverityHigh` / `SeverityModerate` / `SeverityLow` / `SeverityInfo` / `SeverityRecommended` / `SeverityDeprecated` / `SeverityObsolete`                                                         |
 | `Category`      | `CategorySecurity` / `CategoryPerformance` / `CategoryMaintenance` / `CategoryDeprecation` / `CategoryArchitecture` / `CategoryCorrectness` / `CategoryLicensing` / `CategoryCompatibility` / `CategoryConfiguration` |
 | `Mode`          | `ModeBan` (default: emit ban + enforce companions) / `ModeCompanionOnly` (suppress ban, enforce only companions)                                                                                                      |
-| `Detection`     | How a violation is found: `ImportPatterns`, `GoModPatterns`, `ExcludeIfContains`, `ExcludeIfTransitiveFrom`, `RequireIfContains`                                                                                      |
+| `Detection`     | How a violation is found: `ImportPatterns`, `GoModPatterns`, `ExcludeIfContains`, `ExcludeIfTransitiveFrom`, `RequireIfContains`, `WhenAnyPresent`                                                                                      |
 | `Replacement`   | Recommended swap-in: `Library`, `Reason`                                                                                                                                                                              |
 | `CompanionSpec` | Required companion library                                                                                                                                                                                            |
 | `CVE`           | Validated `CVE-YYYY-NNNN` identifier (branded `string`)                                                                                                                                                               |
@@ -202,7 +218,8 @@ Pre-1.0. The API is **not yet stable** — breaking changes land in `0.x` bumps 
 
 | Version    | Summary                                                                      |
 | ---------- | ---------------------------------------------------------------------------- |
-| **v0.3.0** | `RequireIfContains` content gate (additive, non-breaking)                    |
+| **v0.4.0** | `WhenAnyPresent` environment gate (additive, non-breaking)                   |
+| v0.3.0     | `RequireIfContains` content gate (additive, non-breaking)                    |
 | v0.2.0     | Panic-free refactor + typed domain (`Mode`, `Version`, `CVE`, `Replacement`) |
 | v0.1.0     | Initial tagged release — fluent builder, typed enums, version bounds         |
 
