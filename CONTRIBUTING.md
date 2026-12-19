@@ -14,7 +14,7 @@ Thanks for your interest in contributing to `go-policy-dsl`!
 
 The project is a **stdlib-only, zero-dependency** public SDK library. There is
 no `flake.nix` (intentional — buildflow handles CI for this tiny module); all
-you need is Go 1.26+ and `golangci-lint`.
+you need is Go 1.27+ and `golangci-lint`.
 
 ## The Quality Gate (run all before pushing)
 
