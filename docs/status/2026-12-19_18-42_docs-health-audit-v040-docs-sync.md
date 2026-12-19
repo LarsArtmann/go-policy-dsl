@@ -167,48 +167,48 @@ flag was deliberate (see g.1).
 2. **[T21]** CI hardening: `govulncheck` job, coverage step + threshold gate, Go versions matrix, `actionlint`. (~40 min)
 3. **[T22]** Tag-triggered `release.yml` that builds the GitHub Release from the CHANGELOG section and sets Latest; consider failing a tag push while `[Unreleased]` is empty. (~60 min)
 4. **[T23]** Godoc examples: `ExampleSeverityBridge`, `ExampleSuggestExplicit`. (~20 min)
-5. **[T24]** `CODE_OF_CONDUCT.md` (Contributor Covenant). (~10 min)
+5. **[T24]** `CODE_OF_CONDUCT.md` (Contributor Covenant). (~10 min) **→ TODO_LIST, the "[T24] Create `CODE_OF_CONDUCT.md`" row**
 6. **[T25]** Cache the fuzz corpus in CI (`actions/cache`) so fuzzing accumulates. (~20 min)
 7. **[T26]** The archive ritual over the 12 older reports (per-item verdicts → check-rows --strict + bare-rows → git mv → manifest); this alone turns cadence + audit-all green. (~2h+)
 
 ### Noticed this session, not yet routed
 
-8. Re-add **exclusive version bounds** (`BeforeVersion`/`AfterVersion`) to the ROADMAP type-safety section — lost in the aa08b95 rewrite (d.2).
-9. Add `ExampleWhenAnyPresent` godoc example — v0.4.0's feature has tests but no runnable example.
-10. Add the "remote-first (`git ls-remote`) + `git tag -v` before writing 'signed'" release rule to AGENTS.md (18-02 improvement #8; currently only in the release checklist).
-11. Annotate the v0.2.0 retrospective HTML with a dated resolution notice (clears the freshness WARN's visibility gap; obligations already routed).
-12. During the T26 sweep, re-verify every appendix's "tracked in TODO_LIST/ROADMAP" claim against the CURRENT files (the d.2 lesson, generalized).
-13. Verify `go get github.com/larsartmann/go-policy-dsl@v0.4.0` from a clean module (last verified for v0.3.0).
-14. Decide the docs/adr ghost citations: create 0001 (typed-Version) / panic-free ADRs or strip the citations during T26.
+8. ~~Re-add **exclusive version bounds** (`BeforeVersion`/`AfterVersion`) to the ROADMAP type-safety section — lost in the aa08b95 rewrite (d.2).~~ done — re-entered in ROADMAP type-safety "Exclusive version bounds (raw idea)" 2026-12-19
+9. Add `ExampleWhenAnyPresent` godoc example — v0.4.0's feature has tests but no runnable example. **→ TODO_LIST, the "[T23] Godoc examples" row**
+10. ~~Add the "remote-first (`git ls-remote`) + `git tag -v` before writing 'signed'" release rule to AGENTS.md (18-02 improvement #8; currently only in the release checklist).~~ done — AGENTS.md Conventions carries the remote-first + git tag -v release rule since 2026-12-19
+11. Annotate the v0.2.0 retrospective HTML with a dated resolution notice (clears the freshness WARN's visibility gap; obligations already routed). **→ TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row**
+12. During the T26 sweep, re-verify every appendix's "tracked in TODO_LIST/ROADMAP" claim against the CURRENT files (the d.2 lesson, generalized). **→ TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row**
+13. Verify `go get github.com/larsartmann/go-policy-dsl@v0.4.0` from a clean module (last verified for v0.3.0). **→ TODO_LIST, the "[T22] Release automation" row**
+14. Decide the docs/adr ghost citations: create 0001 (typed-Version) / panic-free ADRs or strip the citations during T26. **→ TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row**
 15. Decide whether docs-maintenance sessions log a CHANGELOG entry (16-01 §g.1 precedent). <!-- fresh:skip: owner policy question (see §g), not a trackable task -->
 16. Run `docs-gates freshness . --margins` proactively — see the near-bar token budget before rewriting any more report items. <!-- fresh:skip: process note for the next session, not a trackable task -->
-17. Wire the docs-gates battery into CI (or buildflow) so it runs without someone remembering it — today's red gates were found only because the session ran the tool by hand.
-18. Wire `erraudit` into CI as a hard gate (panic-free contract currently verified by hand + in-repo test only).
-19. `go-structure-linter --exclude root-package-files,internal-directory` wiring to silence the two documented false-positives at the CLI level.
-20. Add `GOWORK=off`/`GOTOOLCHAIN` explicitly to the CI env (currently relies on setup-go behavior; 06-57 §f.8).
+17. Wire the docs-gates battery into CI (or buildflow) so it runs without someone remembering it — today's red gates were found only because the session ran the tool by hand. **→ TODO_LIST, the "[T21] CI hardening" row**
+18. Wire `erraudit` into CI as a hard gate (panic-free contract currently verified by hand + in-repo test only). **→ TODO_LIST, the "[T21] CI hardening" row**
+19. `go-structure-linter --exclude root-package-files,internal-directory` wiring to silence the two documented false-positives at the CLI level. **→ ROADMAP "CI hardening ideas" section (go-structure-linter exclusions)**
+20. Add `GOWORK=off`/`GOTOOLCHAIN` explicitly to the CI env (currently relies on setup-go behavior; 06-57 §f.8). **→ ROADMAP "CI hardening ideas" section (explicit GOWORK/GOTOOLCHAIN CI env)**
 21. Pin a coverage number by command, not by hand (16-31 #14) — depends on T21's coverage step.
 
 ### Test depth (carried from the 2026-07-26 batch, re-verified still absent today)
 
-22. Property tests for `Version.Compare` (total order, antisymmetry, transitivity).
+22. Property tests for `Version.Compare` (total order, antisymmetry, transitivity). **→ TODO_LIST, the "[T27] Test-depth batch" row**
 23. `FuzzCVE` target (format-validation fuzz).
-24. `FuzzValidate` target (inverted-range + future invariants).
-25. Golden-string test for `InvertedVersionRangeError.Error()` format.
+24. `FuzzValidate` target (inverted-range + future invariants). **→ TODO_LIST, the "[T27] Test-depth batch" row**
+25. Golden-string test for `InvertedVersionRangeError.Error()` format. **→ TODO_LIST, the "[T27] Test-depth batch" row**
 26. Test: nil `Min`/`Max` in `InvertedVersionRangeError` doesn't panic in `.Error()`.
 27. `ExampleInvertedVersionRangeError` godoc example (typed `err.Min`/`err.Max` access).
-28. `errors.AsType[*InvertedVersionRangeError]` example (Go 1.26+).
-29. Decide `InvertedVersionRangeError.Unwrap() error` (belt-and-suspenders with `Is()`; open since 09-40 §g.1).
-30. Rename or comment `TestMode_DenyByDefaultContract` — it pins preconditions, not enforcement (16-31 §b.1 naming-honesty finding).
-31. Modernize `signum` in `version_test.go` to `cmp.Compare` for consistency (borderline; it tests sign, defensible as-is).
-32. Benchmark `Version.Compare` (16-31 #36; likely irrelevant, cheap to confirm).
+28. `errors.AsType[*InvertedVersionRangeError]` example (Go 1.26+). **→ TODO_LIST, the "[T27] Test-depth batch" row**
+29. Decide `InvertedVersionRangeError.Unwrap() error` (belt-and-suspenders with `Is()`; open since 09-40 §g.1). **→ TODO_LIST, the "[T27] Test-depth batch" row**
+30. Rename or comment `TestMode_DenyByDefaultContract` — it pins preconditions, not enforcement (16-31 §b.1 naming-honesty finding). **→ TODO_LIST, the "[T27] Test-depth batch" row**
+31. Modernize `signum` in `version_test.go` to `cmp.Compare` for consistency (borderline; it tests sign, defensible as-is). **→ TODO_LIST, the "[T27] Test-depth batch" row**
+32. Benchmark `Version.Compare` (16-31 #36; likely irrelevant, cheap to confirm). **→ TODO_LIST, the "[T27] Test-depth batch" row**
 
 ### Docs polish
 
-33. One-line DOMAIN_LANGUAGE note that `CVE` validation is syntactic only (no MITRE DB lookup) — requested 09-41 #9, still absent.
-34. Version compatibility table (Go version → library version) in README (06-57 #48).
+33. ~~One-line DOMAIN_LANGUAGE note that `CVE` validation is syntactic only (no MITRE DB lookup) — requested 09-41 #9, still absent.~~ done — syntactic-only note added to DOMAIN_LANGUAGE ErrInvalidCVE 2026-12-19
+34. Version compatibility table (Go version → library version) in README (06-57 #48). **→ ROADMAP "Docs-render hygiene (raw ideas)" section (version compatibility table)**
 35. "Used by" section once consumers > 1 (routed to ROADMAP Public presence today; act when go-linter-sdk adopts).
-36. Confirm godoc renders cleanly (`go doc -all` review pass, 07-19 #23).
-37. Decide `ModuleVersion` const + `-ldflags` injection (18-02 #10).
+36. Confirm godoc renders cleanly (`go doc -all` review pass, 07-19 #23). **→ ROADMAP "Docs-render hygiene (raw ideas)" section (go doc -all review pass)**
+37. Decide `ModuleVersion` const + `-ldflags` injection (18-02 #10). **→ ROADMAP "Release automation" section (ModuleVersion const)**
 38. Tag-message format standardization (title + bulleted breaking changes) in the release checklist (18-02 #16).
 
 ### Strategic (already in ROADMAP — listed here so the next session sees the queue in one place)
@@ -222,7 +222,7 @@ flag was deliberate (see g.1).
 45. go-linter-sdk adoption spike (ROADMAP; second consumer).
 46. golangci-lint plugin template repo (ROADMAP).
 47. SBOM generation on release (routed to ROADMAP today).
-48. dependency-review-action on PRs (routed to ROADMAP today).
+48. dependency-review-action on PRs (routed to ROADMAP today). **→ ROADMAP "CI hardening ideas" section (dependency-review-action)**
 49. awesome-go submission + launch blog post + sibling-repo cross-links (ROADMAP Public presence).
 50. Schedule the next brutal-self-review / status-report pass after [T26] closes — the 2026-07-26 report chain proved the discipline decays without a scheduled follow-up.
 
