@@ -13,7 +13,7 @@ term here disagrees with code, **code wins** and this file gets corrected.
 - [Core Concept](#core-concept)
 - [Policy Attributes](#policy-attributes)
 - [Detection](#detection)
-- [Suppression & Content Gating](#suppression--content-gating)
+- [Suppression, Gating & Environment](#suppression--content-gating)
 - [Remediation](#remediation)
 - [Companions](#companions)
 - [Version Constraints](#version-constraints)
@@ -124,8 +124,8 @@ to `CategorySecurity`; override with `WithCategory` for non-security concerns.
 
 Declares how a consumer discovers that a policy applies. A policy may declare
 source-level matches (import paths), manifest-level matches (go.mod module
-paths), or both, plus suppression escape hatches and a content gate. In code:
-`Detection` struct in `policy.go`.
+paths), or both, plus suppression escape hatches, a content gate, and an
+environment gate. In code: `Detection` struct in `policy.go`.
 
 > The DSL owns NO matching semantics: patterns are **opaque strings**, stored
 > verbatim and never interpreted. Whether a pattern means a literal substring,
@@ -163,6 +163,10 @@ declare all detection fields at once.
 ---
 
 ## Suppression & Content Gating
+
+This section covers the four conditional-declaration fields: two suppression
+escape hatches (`ExcludeIfContains`, `ExcludeIfTransitiveFrom`), the content
+gate (`RequireIfContains`), and the environment gate (`WhenAnyPresent`).
 
 ### ExcludeIfContains
 
@@ -202,6 +206,26 @@ match in `library-policy`).
 
 Builder method `RequireIfContains(patterns...)` **appends** to
 `Detection.RequireIfContains`.
+
+### WhenAnyPresent
+
+An **environment gate** (added v0.4.0) — a first-class combination condition.
+When non-empty, the policy only applies when the scan context (the project)
+contains at least one of the declared module paths or signals. Use case: a
+combination rule "projects that have A AND has B should use C" —
+`WhenAnyPresent("github.com/lib/pq", "github.com/jackc/pgx")` declares the
+"has B" half: the policy means something only where Postgres is already
+present.
+
+> **Environment gate vs content gate:** `RequireIfContains` gates on the
+> MATCHED FILE's content (does this file serve HTTP?); `WhenAnyPresent` gates
+> on the PROJECT ENVIRONMENT (does this project depend on Postgres at all?).
+> The consumer owns where the context comes from — typically go.mod content
+> (`library-policy` ADR-0009 records the pre-DSL gate hack this field
+> replaces).
+
+Builder method `WhenAnyPresent(patterns...)` **appends** to
+`Detection.WhenAnyPresent`.
 
 ---
 
@@ -452,7 +476,7 @@ call sites.
 | Prefix / form                 | Semantics                                 | Examples                                                                                                                                                  |
 | ----------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `With<X>(...)`                | **Set / replace** the field wholesale     | `WithSeverity`, `WithCategory`, `WithDescription`, `WithAlternatives(...Replacement)`, `WithAlternativeStrings(...string)`, `WithCVEs(...CVE)`            |
-| Bare verb / noun (`<X>(...)`) | **Append** to a slice field               | `ImportPatterns`, `GoModPatterns`, `ExcludeIfContains`, `ExcludeIfTransitiveFrom`, `RequireIfContains`, `RequiresCompanion`, `Suggest`, `SuggestExplicit` |
+| Bare verb / noun (`<X>(...)`) | **Append** to a slice field               | `ImportPatterns`, `GoModPatterns`, `ExcludeIfContains`, `ExcludeIfTransitiveFrom`, `RequireIfContains`, `WhenAnyPresent`, `RequiresCompanion`, `Suggest`, `SuggestExplicit` |
 | `DetectVia(d)`                | **Replace** the whole `Detection` struct  | —                                                                                                                                                         |
 | `As<X>()`                     | **Set** a mode flag                       | `AsCompanionOnly` (sets `ModeCompanionOnly`)                                                                                                              |
 | `Spec()`                      | **Terminate** the chain, return the value | —                                                                                                                                                         |
