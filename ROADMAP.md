@@ -137,7 +137,18 @@ Tag → pkg.go.dev update currently uses a manual tag-and-push flow. A GitHub
 Action that creates a GitHub release from `CHANGELOG.md` sections (and
 optionally generates an SBOM) would reduce manual steps. Now that the first
 consumer has pinned v0.3.0, release automation reduces friction for future
-consumer updates.
+consumer updates. SBOM generation on release is the companion raw idea —
+niche for a stdlib-only module, but cheap to bolt onto the same workflow.
+Tracking: TODO_LIST [T22] (release automation incl. Latest-flag + CHANGELOG
+drift guard; motivated by the v0.4.0 release shipping an auto-generated body
+with v0.3.0 left as Latest, fixed manually 2026-12-19).
+
+### Public presence
+
+Raw ideas, not committed: an `awesome-go` / curated-lists submission; a
+launch blog post or announcement; cross-links from sibling repos
+(go-error-family, go-output, go-atomic-write). All external-facing; low
+urgency until adoption widens beyond library-policy.
 
 ---
 
