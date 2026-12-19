@@ -14,7 +14,7 @@ go build ./...                # build check
 erraudit ./...                # hierarchical error analysis (0 panics on errors, 0 silent swallows — panic-free)
 ```
 
-No `flake.nix` — this is a tiny stdlib-only library; buildflow handles CI. Module: `github.com/larsartmann/go-policy-dsl`, Go 1.26.5.
+No `flake.nix` — this is a tiny stdlib-only library; buildflow handles CI. Module: `github.com/larsartmann/go-policy-dsl`, Go 1.27 (`go.mod` directive; mirrored by `.golangci.yml` `run.go`).
 
 ## Architecture Decision: Package Lives at Module Root
 
@@ -52,6 +52,7 @@ The `Mode` typed enum has one design rule: **the ONLY value that suppresses the 
 - **`AsCompanionOnly()` sets `Mode = ModeCompanionOnly`** (the policy never emits a ban finding; it only enforces that declared companions are present). The field is the typed `Mode` enum (`ModeBan` / `ModeCompanionOnly`), NOT the former dishonest `CompanionOnly bool`. **Deny-by-default:** the zero-value `Mode` (`""`), `ModeBan`, and any unknown Mode string are ALL treated as ban-active. Only `ModeCompanionOnly` suppresses the ban. Use this for "this library is fine, but if you use it you must also use X".
 - **`ExcludeIfTransitiveFrom(libs...)` is the false-positive guard** for indirect dependencies: if a listed parent library directly pulls in the banned lib, no violation fires.
 - **`RequireIfContains(patterns...)` is the content gate** — the inverse of `ExcludeIfContains`. When non-empty, the policy only fires if at least one declared string appears in the matched file content. Use case: `net/http` is both a client and server package; `RequireIfContains("ResponseWriter", "ServeMux")` ensures the policy only activates for server code. The DSL declares the values; the consumer (library-policy) owns the matching semantics (case-insensitive substring match against `ExcludeCheckContent`).
+- **`WhenAnyPresent(patterns...)` is the environment gate** (added v0.4.0) — a first-class combination condition, NOT a content gate. When non-empty, the policy only applies when the scan context (the project) contains at least one of the listed module paths/signals. `RequireIfContains` gates on the MATCHED FILE's content; `WhenAnyPresent` gates on the PROJECT ENVIRONMENT — the "has B" half of "has A + has B = use C" combination rules. Consumers evaluate it against project-level context such as go.mod content (library-policy ADR-0009 records the gate-hack this replaces). Append-style bare verb per the builder convention; tested by `spec_test.go`.
 - **`NewReplacement(library, reason)` is the constructor**; `Replacement` is the type. The package doc example uses `NewReplacement(...)`. (An earlier doc example wrongly called `Replacement(...)` — it would not compile.)
 - **`VersionRange(minVer, maxVer *Version)` is inclusive on both ends** and constrains the version of the _library_ targeted by the policy (NOT the Go toolchain version). `nil` on either side means unconstrained. **Never panics on an inverted range** — detect `min > max` via `PolicySpec.Validate()`. Parse version strings with `ParseVersion` (returns an error) before the chain; there is no string-convenience builder method. Renamed from `GoVersionRange` (2026-07 review): the old name lied — it never constrained Go itself, only the library version.
 - **`Spec()` performs no validation** — it returns exactly what was built. Structural validation lives in `PolicySpec.Validate()`, which returns a concrete `*InvertedVersionRangeError` (carrying `Min`/`Max` pointers) rather than a generic `error`. Callers using `:=` get type-safe access to the offending bounds directly; `errors.Is(err, ErrInvertedVersionRange)` still works via the type's `Is` method. Currently checks only the version-range invariant; domain rules like non-empty `Reason` remain the consumer's job.
@@ -60,11 +61,11 @@ The `Mode` typed enum has one design rule: **the ONLY value that suppresses the 
 
 - Fluent `Builder` returned by every chainable method; `Spec()` terminates the chain and returns the immutable `PolicySpec`.
 - Constructor helpers (`ImportPattern`, `GoModPattern`, `Companion`, `NewReplacement`, `NewVersion`, `ParseVersion`, `NewCVE`) are package-level functions, not methods.
-- File layout: `policy.go` = public types/constants/`Validate`/`Mode`/`InvertedVersionRangeError`; `builder.go` = the fluent `Builder` + constructor helpers; `version.go` = the typed `Version` domain (stdlib-only semver-lite, uses `cmp.Compare` not hand-rolled sign logic); `cve.go` = the branded `CVE` domain (`CVE-YYYY-NNNN` validation). Tests beside the code (`policy_test.go`, `version_test.go`, `cve_test.go`, `builder_behavior_test.go`, `builder_fuzz_test.go`, `zero_value_test.go`, `example_test.go`, `testhelpers_test.go` = shared test utilities, `panic_free_test.go` = regression guard for the panic-free contract).
+- File layout: `policy.go` = public types/constants/`Validate`/`Mode`/`InvertedVersionRangeError`; `builder.go` = the fluent `Builder` + constructor helpers; `version.go` = the typed `Version` domain (stdlib-only semver-lite, uses `cmp.Compare` not hand-rolled sign logic); `cve.go` = the branded `CVE` domain (`CVE-YYYY-NNNN` validation). Tests beside the code (`policy_test.go`, `version_test.go`, `cve_test.go`, `builder_behavior_test.go`, `builder_fuzz_test.go`, `zero_value_test.go`, `example_test.go`, `spec_test.go` = `WhenAnyPresent` builder tests, `testhelpers_test.go` = shared test utilities, `panic_free_test.go` = regression guard for the panic-free contract).
 
 ## Consumers
 
-- `library-policy` (github.com/LarsArtmann/library-policy) — **shipped consumer**; imports `github.com/larsartmann/go-policy-dsl` v0.3.0 directly (no local copy). First real consumer to exercise the API.
+- `library-policy` (github.com/LarsArtmann/library-policy) — **shipped consumer**; imports `github.com/larsartmann/go-policy-dsl` v0.4.0 directly (no local copy). First real consumer to exercise the API; uses `WhenAnyPresent` from v0.4.0.
 - `go-linter-sdk` — may adopt this as its rule-declaration language (not yet shipped).
 
 ## License
