@@ -40,7 +40,7 @@ A third CRITICAL panic (`cve.go:39`) appeared mid-session due to concurrent refa
 - `go vet ./...` — exit 0
 - `golangci-lint run ./...` — 0 issues
 - `golangci-lint fmt ./...` — clean
-- ~~`erraudit ./...` — WARNING count dropped from 1 to 0; 3 CRITICAL Must-panic findings remain (accepted)~~ **Update `8ef645f`:** `erraudit ./...` now reports **0 CRITICAL, 0 WARNING, 0 violations** — the 3 Must-panics were removed (the library is panic-free), not accepted.
+- ~~`erraudit ./...` — WARNING count dropped from 1 to 0; 3 CRITICAL Must-panic findings remain (accepted)~~ done at 8ef645f: `erraudit ./...` now reports **0 CRITICAL, 0 WARNING, 0 violations** — the 3 Must-panics were removed (the library is panic-free), not accepted.
 
 ### Researched before acting
 
