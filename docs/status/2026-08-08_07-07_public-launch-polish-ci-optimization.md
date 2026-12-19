@@ -160,7 +160,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 ### Cleanup
 
 33. Verify all badge links resolve on the public README (Go Reference, CI, License)
-34. Consider whether `docs/status/` historical reports should be visible on a public repo
+34. ~~Consider whether `docs/status/` historical reports should be visible on a public repo~~ done — decided keep; security-audited clean (07-07 section a.1) and public with them present since 2026-08-08
 35. ~~Check if any historical reports reference now-fixed issues in a misleading way~~ done — 2026-07-26 batch annotated in the 16-01 docs-health pass; re-verified 2026-12-19 sweep
 36. Consider archiving or annotating old status reports **→ TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row**
 37. ~~Consider whether the empty-message commit `2c26518` needs documentation~~ **Won't implement — history rewrite forbidden; the empty daemon commit is documented in this report and the 05-38 report.**
@@ -173,14 +173,14 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 41. Verify `library-policy` can actually `go get` this module now that it's public
 42. ~~Prepare a migration plan for `library-policy` to adopt this SDK~~ done at `2cf19b4`
 43. Consider whether `go-linter-sdk` adoption should be revisited
-44. Consider whether the ROADMAP v1.0.0 criteria need updating post-public-launch
-45. Consider whether a "used by" section should be added once consumers adopt
+44. ~~Consider whether the ROADMAP v1.0.0 criteria need updating post-public-launch~~ done at `aa08b95`
+45. Consider whether a "used by" section should be added once consumers adopt **→ ROADMAP "Public presence" section (used by once consumers adopt)**
 
 ### Hardening
 
-46. Add `SECURITY.md` to `.github/` directory (GitHub convention) instead of repo root
+46. ~~Add `SECURITY.md` to `.github/` directory (GitHub convention) instead of repo root~~ **Won't implement — root SECURITY.md is already recognized by GitHub (supported locations: root, docs/, .github/).**
 47. Consider adding `govulncheck` as a periodic scheduled job
-48. Consider adding dependency-review-action for PRs
+48. Consider adding dependency-review-action for PRs **→ ROADMAP "CI hardening ideas" section (dependency-review-action)**
 49. Consider adding SBOM generation on release **→ ROADMAP "Release automation" section (SBOM generation on release)**
 50. Consider whether the `dependabot.yml` covers the right ecosystems (currently only `github-actions`)
 
