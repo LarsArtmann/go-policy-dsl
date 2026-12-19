@@ -60,6 +60,7 @@ The `Mode` typed enum has one design rule: **the ONLY value that suppresses the 
 ## Conventions
 
 - Fluent `Builder` returned by every chainable method; `Spec()` terminates the chain and returns the immutable `PolicySpec`.
+- Releases: verify **remote-first** (`git ls-remote --tags origin`) and run `git tag -v <tag>` before ever writing the word "signed"; never cut a release without `docs/release-checklist.md`.
 - Constructor helpers (`ImportPattern`, `GoModPattern`, `Companion`, `NewReplacement`, `NewVersion`, `ParseVersion`, `NewCVE`) are package-level functions, not methods.
 - File layout: `policy.go` = public types/constants/`Validate`/`Mode`/`InvertedVersionRangeError`; `builder.go` = the fluent `Builder` + constructor helpers; `version.go` = the typed `Version` domain (stdlib-only semver-lite, uses `cmp.Compare` not hand-rolled sign logic); `cve.go` = the branded `CVE` domain (`CVE-YYYY-NNNN` validation). Tests beside the code (`policy_test.go`, `version_test.go`, `cve_test.go`, `builder_behavior_test.go`, `builder_fuzz_test.go`, `zero_value_test.go`, `example_test.go`, `spec_test.go` = `WhenAnyPresent` builder tests, `testhelpers_test.go` = shared test utilities, `panic_free_test.go` = regression guard for the panic-free contract).
 
