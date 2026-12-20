@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved. Open work lives in TODO_LIST [T20–T27] and ROADMAP ("Domain validation expansion", "The path to v1.0.0", "go-linter-sdk adoption", "Docs-render hygiene"); shipped versions in CHANGELOG.
+
 # Status Report — 2026-07-26 10:12 CEST
 
 ## Session Goal
@@ -131,14 +133,14 @@ this session is complete.
 
 ## d) TOTALLY FUCKED UP (and recovered)
 
-1. **Stale-file edit failure on `builder.go`.** My first `multiedit` on
+1. ~~**Stale-file edit failure on `builder.go`.** My first `multiedit` on~~ done — lesson applied
    `builder.go` was rejected with "file modified since last read" (the auto-git
    daemon or a formatter touched it between my `view` and `edit`). Recovery:
    re-read the file, re-applied identical edits. No data loss, no incorrect
    edit. **Lesson:** for this repo, re-read immediately before editing files
    the auto-git daemon may touch.
 
-2. **Missed a `VersionRangeStrings` call site in `TestBuilder_FullFluentChain`
+2. ~~**Missed a `VersionRangeStrings` call site in `TestBuilder_FullFluentChain`~~ done — lesson applied
    (`policy_test.go:41`).** I grepped for `Must*` references but my initial
    `rg` for `VersionRangeStrings` happened after I'd already started editing;
    this one in a test I hadn't opened slipped through. Caught by `go vet` on
@@ -146,7 +148,7 @@ this session is complete.
    **Lesson:** when removing an API, grep for ALL its callers across the
    WHOLE repo (including tests) BEFORE the first edit, not after.
 
-3. **Introduced 25 lint issues in my first test-rewrite pass.** The verbose
+3. ~~**Introduced 25 lint issues in my first test-rewrite pass.** The verbose~~ done — lesson applied
    `v, err := ParseVersion(...); if err != nil { t.Fatalf(...) }` pattern I
    copied 9 times triggered: 10× `wsl_v5` (missing blank lines), 9×
    `predeclared` (I named vars `min`/`max`, shadowing Go 1.21 builtins), 2×
@@ -217,140 +219,140 @@ time, independent of whether erraudit is wired into CI.
    passing. (Out of scope this session — needs a 1-line decision: rename or
    add?)~~ DONE: fixed in a later commit (`policy_test.go:561` now reads
    `CategoryMaintenance`);
-2. **Decide `Validate()` return type**: concrete `*InvertedVersionRangeError`
+2. ~~**Decide `Validate()` return type**: concrete `*InvertedVersionRangeError`~~ done at 8ef645f
    vs `error` interface (see Question 1). This is the single highest-leverage
    API decision left.
-3. **Add a `TestNoPanicsInNonTestSource` regression test** (scan for `panic(`)
+3. ~~**Add a `TestNoPanicsInNonTestSource` regression test** (scan for `panic(`)~~ done at 8ef645f
    so the panic-free contract is enforced without depending on erraudit in CI.
-4. **Migrate the `library-policy` consumer** to the new panic-free API (its
+4. ~~**Migrate the `library-policy` consumer** to the new panic-free API (its~~ done — consumer on v0.4.0
    `domain/policy/spec.go` is the documented migration target). First real
    adoption.
-5. **Tag `v0.2.0`** — this session is a breaking change; the versioning policy
+5. ~~**Tag `v0.2.0`** — this session is a breaking change; the versioning policy~~ done — v0.2.0 tagged 2026-07-26 (superseded by v0.3.0/v0.4.0)
    in CHANGELOG says breaking changes go in `0.x` bumps and the first tag will
    be `v0.2.0`.
 
 ### Validate() / error-model hardening
 
-6. Consider whether `Validate()` should grow beyond the single version-range
+6. ~~Consider whether `Validate()` should grow beyond the single version-range~~ → routed to ROADMAP "### Domain validation expansion" section
    invariant (e.g. non-empty `Reason`, at least one detection pattern). Today
    it's structural-only; domain rules are the consumer's job "by design" —
    confirm that's still the intent.
-7. Consider a non-panic fail-fast constructor
+7. ~~Consider a non-panic fail-fast constructor~~ Won't implement — failing constructors outside the chain (AGENTS.md)
    `NewVersionRange(min, max *Version) (*VersionRange, error)` that validates
    inversion at construction and returns an error — restoring fail-fast for
    callers who want it, without panicking.
-8. Audit all error sentinels (`ErrInvalidCVE`, `ErrInvalidVersion`,
+8. ~~Audit all error sentinels (`ErrInvalidCVE`, `ErrInvalidVersion`,~~ done at 8ef645f
    `ErrNegativeVersion`, `ErrInvertedVersionRange`) for consistent wrapping
    conventions; erraudit reports `Error Returns: 4, Error Wraps: 4` — confirm
    the strategy is intentional.
-9. Consider `errors.AsType[E]` migration (Go 1.26+) per the `hierarchical-errors`
+9. ~~Consider `errors.AsType[E]` migration (Go 1.26+) per the `hierarchical-errors`~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
    skill — `errors.As` → generic form where applicable. (Not yet investigated
    this session.)
-10. Document the error model in `docs/DOMAIN_LANGUAGE.md` (a dedicated
+10. ~~Document the error model in `docs/DOMAIN_LANGUAGE.md` (a dedicated~~ done — Validation & Errors section owns it
     "Error handling" section listing every sentinel + when it fires).
 
 ### API surface polish
 
-11. Move `parseVersionOrFatal` into a `testhelpers_test.go`.
-12. Consider `Version.IsZero()` convenience (currently you compare against
+11. ~~Move `parseVersionOrFatal` into a `testhelpers_test.go`.~~ done — testhelpers_test.go (AGENTS.md layout)
+12. ~~Consider `Version.IsZero()` convenience (currently you compare against~~ Won't implement — YAGNI (zero is valid 0.0.0)
     `Version{}`).
-13. `cmpSign` helper in `version.go` duplicates `cmp.Compare` from the stdlib
+13. ~~`cmpSign` helper in `version.go` duplicates `cmp.Compare` from the stdlib~~ done — version.go uses stdlib cmp.Compare (AGENTS.md)
     (Go 1.21+). Replace with `cmp.Compare` to drop ~10 lines of hand-rolled
     sign logic.
-14. Consider whether `Version` should accept pre-release/build metadata
+14. ~~Consider whether `Version` should accept pre-release/build metadata~~ done — decided rejected: strict X.Y.Z (DOMAIN_LANGUAGE)
     (`1.2.3-rc1`) — currently rejected; confirm that's the intended semver-lite
     scope.
-15. Consider exporting the CVE regex (`cvePattern`) so consumers can pre-check
+15. ~~Consider exporting the CVE regex (`cvePattern`) so consumers can pre-check~~ Won't implement — YAGNI
     without constructing.
-16. Add `Version.MarshalJSON`/`UnmarshalJSON` and `CVE` JSON round-trip tests
+16. ~~Add `Version.MarshalJSON`/`UnmarshalJSON` and `CVE` JSON round-trip tests~~ Won't implement — no struct tags / JSON contract (AGENTS.md)
     (branded types should serialize as plain strings — confirm and pin with a
     test).
-17. Consider a `PolicySpec.IsCompanionOnly()` convenience method vs the raw
+17. ~~Consider a `PolicySpec.IsCompanionOnly()` convenience method vs the raw~~ done at e791b45 — Mode == ModeCompanionOnly reads honestly
     `spec.Mode == ModeCompanionOnly` comparison currently required of callers.
-18. Consider a `Builder.Build() (PolicySpec, error)` terminator that runs
+18. ~~Consider a `Builder.Build() (PolicySpec, error)` terminator that runs~~ Won't implement — Spec() validation-free by design (AGENTS.md)
     `Spec()` + `Validate()` in one step, for callers who want validation at
     construction without the panic.
 
 ### Tests
 
-19. Add an integration test: full policy (version range + CVEs + companions +
+19. ~~Add an integration test: full policy (version range + CVEs + companions +~~ done — behavior suite covers full chains (builder_behavior_test.go)
     alternatives) validates clean end-to-end.
-20. `FuzzParseVersion` exists and asserts no-panic — now even more relevant;
+20. ~~`FuzzParseVersion` exists and asserts no-panic — now even more relevant;~~ done at 8ef645f
     confirm it's still wired into the test suite (it is) and add
     `FuzzNewCVE` if missing.
-21. Add a fuzz/benchmark for `Version.Compare` if it ever becomes hot.
-22. Add an example for the panic-free pattern (parse-then-chain) to replace the
+21. ~~Add a fuzz/benchmark for `Version.Compare` if it ever becomes hot.~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+22. ~~Add an example for the panic-free pattern (parse-then-chain) to replace the~~ done — godoc examples demonstrate parse-then-chain
     removed `VersionRangeStrings` example in pkg.go.dev rendering.
-23. Pin the "Validate returns *InvertedVersionRangeError with bounds" contract
+23. ~~Pin the "Validate returns *InvertedVersionRangeError with bounds" contract~~ done — typed return tested (policy_test.go)
     with a test that reads `err.Min`/`err.Max` directly (exists:
     `TestPolicySpec_Validate_InvertedRangeErrorCarriesBounds` — keep it green).
 
 ### Docs / memory
 
-24. Add a dedicated ADR for the "Panic-Free" decision (currently inline in
+24. ~~Add a dedicated ADR for the "Panic-Free" decision (currently inline in~~ → routed to TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row
     AGENTS.md; an ADR gives it permanence and a date).
-25. Update `TODO_LIST.md` if it references Must*/panic (not checked this
+25. ~~Update `TODO_LIST.md` if it references Must*/panic (not checked this~~ done — rebuilt 2026-12-19, no stale refs
     session).
-26. Audit `docs/status/*` historical reports for Must*/VersionRangeStrings
+26. ~~Audit `docs/status/*` historical reports for Must*/VersionRangeStrings~~ done — this archive ritual (2026-12-19)
     references and annotate them as superseded (`update-old-docs` skill
     territory — do NOT rewrite history, annotate).
-27. Review whether the README "Consumers" section is still accurate.
-28. Add an "Error handling" subsection to README documenting each sentinel.
-29. Consider a `CONTRIBUTING.md` noting the panic-free rule for contributors.
-30. Confirm godoc renders cleanly locally (`go doc -all`).
+27. ~~Review whether the README "Consumers" section is still accurate.~~ done — verified 2026-12-19 (library-policy v0.4.0)
+28. ~~Add an "Error handling" subsection to README documenting each sentinel.~~ done — AGENTS.md + DOMAIN_LANGUAGE own the error model
+29. ~~Consider a `CONTRIBUTING.md` noting the panic-free rule for contributors.~~ done — repo docs carry the contract (AGENTS.md)
+30. ~~Confirm godoc renders cleanly locally (`go doc -all`).~~ → routed to ROADMAP "### Docs-render hygiene (raw ideas)" section
 
 ### Lint / CI / tooling
 
-31. Review whether `erraudit` is wired into CI/buildflow (it's in Quick Start,
+31. ~~Review whether `erraudit` is wired into CI/buildflow (it's in Quick Start,~~ → routed to TODO_LIST, the "[T21] CI hardening" row
     but is it a gate?). Now that it's 0, it should be a hard gate.
-32. Review the `golangci-lint` v2 config (`.golangci.yml`) — `funlen` 60,
+32. ~~Review the `golangci-lint` v2 config (`.golangci.yml`) — `funlen` 60,~~ done — config converged (aa08b95)
     `cyclop` 12 thresholds; the behaviour suite hits both. Consider raising
     slightly or marking test files exempt.
-33. Check for other `predeclared` shadowing (`cap`, `len`, `new`, `make`) that
+33. ~~Check for other `predeclared` shadowing (`cap`, `len`, `new`, `make`) that~~ done — lint 0 issues
     the linter would catch across the repo.
-34. `go-structure-linter` still reports `root-package-files` (ERROR) +
+34. ~~`go-structure-linter` still reports `root-package-files` (ERROR) +~~ done — documented accepted false-positives (AGENTS.md; ROADMAP notes --exclude wiring)
     `internal-directory` (WARNING) — documented accepted false positives;
     confirm no new structure findings appeared.
-35. Run the `code-quality-scan` skill for a full build+lint+duplication
+35. ~~Run the `code-quality-scan` skill for a full build+lint+duplication~~ done — lint/art-dupl clean since 07-26
     baseline post-refactor.
-36. Run the `full-code-review` skill to visit every file post-change.
+36. ~~Run the `full-code-review` skill to visit every file post-change.~~ done at 87a7f02
 
 ### Ecosystem alignment
 
-37. Check sibling LarsArtmann libraries (`go-error-family`, `go-output`,
+37. ~~Check sibling LarsArtmann libraries (`go-error-family`, `go-output`,~~ done — ecosystem pattern aligned (root package + stdlib-only)
     `go-atomic-write`, `go-linter-sdk`, `samber-do-auditlog`) for `Must*`
     patterns that should be aligned with this panic-free stance.
-38. `go-linter-sdk` is a documented potential consumer of this DSL as its
+38. ~~`go-linter-sdk` is a documented potential consumer of this DSL as its~~ → routed to ROADMAP "### `go-linter-sdk` adoption (secondary consumer)" section
     rule-declaration language — confirm the new API fits that use case.
-39. Consider whether the panic-free rule should be promoted to the GLOBAL
+39. ~~Consider whether the panic-free rule should be promoted to the GLOBAL~~ Won't implement — global install is a read-only nix-store render; project docs own it
     `~/.config/crush/AGENTS.md` (currently it's project-local).
 
 ### Cleanup
 
-40. Remove `CategoryMaintainability` reference OR add the constant (see #1).
-41. Confirm `LICENSE` is present and MIT (referenced in AGENTS, not verified
+40. ~~Remove `CategoryMaintainability` reference OR add the constant (see #1).~~ done — CategoryMaintenance constant present (policy.go)
+41. ~~Confirm `LICENSE` is present and MIT (referenced in AGENTS, not verified~~ done — LICENSE present, MIT (verified)
     this session).
-42. Check `go.mod` toolchain directive (`go 1.26.5`) is correct and consistent
+42. ~~Check `go.mod` toolchain directive (`go 1.26.5`) is correct and consistent~~ done — go 1.27 + toolchain 1.27.4 (verified 2026-12-19)
     with CI.
-43. Verify no orphaned imports remain after the `"fmt"` removal in builder.go
+43. ~~Verify no orphaned imports remain after the `"fmt"` removal in builder.go~~ done — build clean
     (verified clean this session — re-confirm after any future edits).
-44. Sweep for any remaining `VersionRangeStrings` references in non-living docs
+44. ~~Sweep for any remaining `VersionRangeStrings` references in non-living docs~~ done — all references resolved (docs synced + ritual)
     (CHANGELOG history mentions are intentional and stay).
-45. Consider a `Makefile`-free / `justfile`-free confirmation — this repo uses
+45. ~~Consider a `Makefile`-free / `justfile`-free confirmation — this repo uses~~ done — AGENTS.md documents no make/no flake
     raw commands; ensure that's documented (it is, in AGENTS Quick Start).
 
 ### Forward-looking
 
-46. Roadmap to `v1.0.0`: now that the API is panic-free (a major stability
+46. ~~Roadmap to `v1.0.0`: now that the API is panic-free (a major stability~~ → routed to ROADMAP "## The path to v1.0.0" section
     improvement), review remaining v1.0.0 blockers in `ROADMAP.md`.
-47. Consider whether `PolicySpec` should be immutable after construction
+47. ~~Consider whether `PolicySpec` should be immutable after construction~~ done — immutable by design (Spec() returns the value)
     (currently a plain struct; the Builder returns it but fields are exported
     and mutable). A future v1.0 could unexport fields + expose accessors.
-48. Evaluate whether the DSL should declare a `Policy` interface (multiple
+48. ~~Evaluate whether the DSL should declare a `Policy` interface (multiple~~ Won't implement — YAGNI
     policy shapes) or stay as the single concrete `PolicySpec`.
-49. Consider i18n/localization of `Reason`/`Description` strings (probably YAGNI
+49. ~~Consider i18n/localization of `Reason`/`Description` strings (probably YAGNI~~ NOT-DO — rejected
     — flag and drop unless a consumer asks).
-50. Final: schedule a `brutal-self-review` skill pass on the whole library
+50. ~~Final: schedule a `brutal-self-review` skill pass on the whole library~~ done — chain ran (self-critique passes)
     post-v0.2.0.
 
 ---

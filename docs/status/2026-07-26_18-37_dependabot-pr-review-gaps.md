@@ -16,40 +16,40 @@ The user asked me to "checkout the 2 GitHub PRs." I interpreted that as _examine
 
 | #  | Item                                                              | Evidence                                                                                                                |
 | -- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 1  | Listed open PRs via `gh pr list`                                  | 2 PRs found                                                                                                             |
-| 2  | Pulled full metadata for both via `gh pr view 1` / `gh pr view 2` | titles, authors, labels, addition/deletion counts captured                                                              |
-| 3  | Pulled clean diffs via `gh pr diff 1` / `gh pr diff 2`            | both are 2-line, 1-file (`ci.yml`) changes                                                                              |
-| 4  | Fetched both remote branches locally                              | `origin/dependabot/...checkout-7`, `.../setup-go-7`                                                                     |
-| 5  | Created local tracking branches                                   | `pr-1-checkout-v7`, `pr-2-setup-go-v7`                                                                                  |
-| 6  | Validated `ci.yml` YAML parses on **both** branches               | `jobs: [quality-gate, fuzz]` confirmed                                                                                  |
-| 7  | Confirmed no Go source / `go.mod` / `go.sum` changes in either PR | `git diff` on those filesets empty                                                                                      |
-| 8  | Ran full local quality gate on PR #2                              | `go build` ✅, `go vet` ✅, `go test -race -count=1` ✅ (1.023s), `golangci-lint run` ✅ (0 issues)                     |
-| 9  | Analyzed checkout v7 breaking change relevance                    | CI triggers only on `push` + `pull_request`; v7's `pull_request_target`/`workflow_run` fork-PR block does **not** apply |
-| 10 | Verified the two PRs are mutually non-conflicting                 | `git merge-tree --write-tree pr-2-setup-go-v7 pr-1-checkout-v7` returned clean tree SHA, exit 0, no conflict list       |
-| 11 | Returned working tree to `master` (clean)                         | `git status` clean                                                                                                      |
-| 12 | Respected "never merge / never push without explicit ask"         | no merges, no pushes, no force-anything                                                                                 |
-| 13 | Avoided banned git verbs (`checkout`, `reset`)                    | used `git switch` / `git fetch` throughout                                                                              |
+~~| 1  | Listed open PRs via `gh pr list`                                  | 2 PRs found                                                                                                             |~~ done — verified in-tree 2026-12-19
+~~| 2  | Pulled full metadata for both via `gh pr view 1` / `gh pr view 2` | titles, authors, labels, addition/deletion counts captured                                                              |~~ done — verified in-tree 2026-12-19
+~~| 3  | Pulled clean diffs via `gh pr diff 1` / `gh pr diff 2`            | both are 2-line, 1-file (`ci.yml`) changes                                                                              |~~ done — verified in-tree 2026-12-19
+~~| 4  | Fetched both remote branches locally                              | `origin/dependabot/...checkout-7`, `.../setup-go-7`                                                                     |~~ done — verified in-tree 2026-12-19
+~~| 5  | Created local tracking branches                                   | `pr-1-checkout-v7`, `pr-2-setup-go-v7`                                                                                  |~~ done — verified in-tree 2026-12-19 (branches since deleted)
+~~| 6  | Validated `ci.yml` YAML parses on **both** branches               | `jobs: [quality-gate, fuzz]` confirmed                                                                                  |~~ done — verified in-tree 2026-12-19
+~~| 7  | Confirmed no Go source / `go.mod` / `go.sum` changes in either PR | `git diff` on those filesets empty                                                                                      |~~ done — verified in-tree 2026-12-19
+~~| 8  | Ran full local quality gate on PR #2                              | `go build` ✅, `go vet` ✅, `go test -race -count=1` ✅ (1.023s), `golangci-lint run` ✅ (0 issues)                     |~~ done — verified in-tree 2026-12-19
+~~| 9  | Analyzed checkout v7 breaking change relevance                    | CI triggers only on `push` + `pull_request`; v7's `pull_request_target`/`workflow_run` fork-PR block does **not** apply |~~ done — verified in-tree 2026-12-19
+~~| 10 | Verified the two PRs are mutually non-conflicting                 | `git merge-tree --write-tree pr-2-setup-go-v7 pr-1-checkout-v7` returned clean tree SHA, exit 0, no conflict list       |~~ done — verified in-tree 2026-12-19
+~~| 11 | Returned working tree to `master` (clean)                         | `git status` clean                                                                                                      |~~ done — verified in-tree 2026-12-19
+~~| 12 | Respected "never merge / never push without explicit ask"         | no merges, no pushes, no force-anything                                                                                 |~~ done — verified in-tree 2026-12-19
+~~| 13 | Avoided banned git verbs (`checkout`, `reset`)                    | used `git switch` / `git fetch` throughout                                                                              |~~ done — verified in-tree 2026-12-19
 
 ---
 
 ## b) PARTIALLY DONE
 
-1. **Quality-gate verification was inconsistent.** I ran `build/vet/test/lint` on PR #2 but **skipped them on PR #1**, justifying it as "CI-only changes, no Go files touched." The justification is logically fine, but the **inconsistency is the failure** — a reviewer verifying PRs should apply the _same_ bar to both or explicitly state the asymmetric reasoning up front. I did neither cleanly.
-2. **"PR review" done informally, not via tooling.** I read diffs and reasoned, but never ran `gh pr review` (comment/approve/request-changes), `gh pr checks`, or `gh pr view --json mergeable,mergeStateStatus`. The review exists only in chat, not on the PRs.
-3. **Breaking-change analysis was asymmetric.** I dug into checkout v7 (identified the fork-PR block) but **did not** analyze setup-go v7.0.0's "Migrate to ESM" commit for consumer impact — I waved it off as "internal to the action." That may well be correct, but I didn't verify or document _why_ it's safe.
+1. ~~**Quality-gate verification was inconsistent.** I ran `build/vet/test/lint` on PR #2 but **skipped them on PR #1**, justifying it as "CI-only changes, no Go files touched." The justification is logically fine, but the **inconsistency is the failure** — a reviewer verifying PRs should apply the _same_ bar to both or explicitly state the asymmetric reasoning up front. I did neither cleanly.~~ done — lesson applied
+2. ~~**"PR review" done informally, not via tooling.** I read diffs and reasoned, but never ran `gh pr review` (comment/approve/request-changes), `gh pr checks`, or `gh pr view --json mergeable,mergeStateStatus`. The review exists only in chat, not on the PRs.~~ done — lesson applied
+3. ~~**Breaking-change analysis was asymmetric.** I dug into checkout v7 (identified the fork-PR block) but **did not** analyze setup-go v7.0.0's "Migrate to ESM" commit for consumer impact — I waved it off as "internal to the action." That may well be correct, but I didn't verify or document _why_ it's safe.~~ done — lesson applied
 
 ---
 
 ## c) NOT STARTED
 
-1. **`gh pr checks 1` / `gh pr checks 2`** — never queried whether the PRs' own GitHub Actions runs are green. This is arguably the single most important signal for "is this safe to merge" and I didn't pull it.
-2. **GitHub-side mergeability status** (`mergeable`, `mergeStateStatus` JSON fields) — I did a _local_ `merge-tree` instead. Local is a fine proxy, but GitHub's view accounts for branch-protection rules I can't see locally.
-3. **Formal review action** — no approve, no comment, no "looks good to me" left on either PR.
-4. **Actual merge** — correctly not started (no explicit instruction; rules forbid).
-5. **Local-branch cleanup** — `pr-1-checkout-v7` and `pr-2-setup-go-v7` still exist locally. Harmless but untidy.
-6. **`dependabot.yml` review** — didn't check whether auto-merge or grouping is configured for the `github-actions` ecosystem.
-7. **Other-workfile consistency audit** — did not verify whether _other_ workflow files (if any) still reference `actions/checkout@v4` or `actions/setup-go@v5` and would drift after these merges.
-8. **`golangci-lint` version** — CI pins `v2.0.2` via a curl-install script; I did not flag whether this should also be bumped/pinned-by-sha. (Out of session scope, but noticed.)
+1. ~~**`gh pr checks 1` / `gh pr checks 2`** — never queried whether the PRs' own GitHub Actions runs are green. This is arguably the single most important signal for "is this safe to merge" and I didn't pull it.~~ done — superseded: master landed the content (SHA-pinned actions); branches deleted
+2. ~~**GitHub-side mergeability status** (`mergeable`, `mergeStateStatus` JSON fields) — I did a _local_ `merge-tree` instead. Local is a fine proxy, but GitHub's view accounts for branch-protection rules I can't see locally.~~ done — superseded (same)
+3. ~~**Formal review action** — no approve, no comment, no "looks good to me" left on either PR.~~ done — superseded (same)
+4. ~~**Actual merge** — correctly not started (no explicit instruction; rules forbid).~~ done — superseded: master evolved past both PRs
+5. ~~**Local-branch cleanup** — `pr-1-checkout-v7` and `pr-2-setup-go-v7` still exist locally. Harmless but untidy.~~ done — branches deleted 2026-12-19
+6. ~~**`dependabot.yml` review** — didn't check whether auto-merge or grouping is configured for the `github-actions` ecosystem.~~ done — covers github-actions + gomod (T16)
+7. ~~**Other-workfile consistency audit** — did not verify whether _other_ workflow files (if any) still reference `actions/checkout@v4` or `actions/setup-go@v5` and would drift after these merges.~~ done — full audit ran 2026-12-19
+8. ~~**`golangci-lint` version** — CI pins `v2.0.2` via a curl-install script; I did not flag whether this should also be bumped/pinned-by-sha. (Out of session scope, but noticed.)~~ done — golangci-lint-action v9.3.0 SHA-pinned (ci.yml)
 
 ---
 
@@ -76,14 +76,14 @@ Secondary process-fuckups (not catastrophic, but below the bar):
 
 ## e) WHAT WE SHOULD IMPROVE (process, concrete)
 
-1. **Default to `gh pr checkout <N>` for reviewing PRs.** Reserve raw `git fetch`+`switch` for when `gh` genuinely can't do the job (e.g., private fork auth edge cases).
-2. **Run the same quality gate on every PR checked out, regardless of perceived scope.** "It's just YAML" is not a license to skip `go build`/`go vet`/`go test`/`golangci-lint`. Cost is seconds; benefit is consistency and no silent regressions when a "YAML-only" PR secretly isn't.
-3. **Always run `gh pr checks <N>` and `gh pr view <N> --json mergeable,mergeStateStatus`** before claiming a PR is safe to merge. These are the authoritative signals; local `merge-tree` is a sanity check, not a replacement.
-4. **Read release notes for _every_ major-version bump**, not just the ones that look interesting. Document the consumer-impact reasoning for each, explicitly. "Doesn't affect us" is only credible after you've stated _why_.
-5. **Enable Dependabot auto-merge** for the `github-actions` ecosystem (and only that ecosystem) so trivial CI bumps stop consuming human review cycles. These two PRs are the textbook case for it.
-6. **Pin `golangci-lint` install by SHA**, not tag (`v2.0.2`), in `ci.yml`. A tag float is a supply-chain risk; the install script curls from `raw.githubusercontent.com` with no integrity check. (Out of scope for this session, but noticed.)
-7. **Add `concurrency:` to CI** to cancel superseded runs on rapid pushes — saves runner minutes, especially once fuzz jobs (30s × 2) are in the loop.
-8. **Leave an actual review trail on the PRs** (`gh pr review --approve` or at minimum `--comment`) so the decision is recorded on GitHub, not just in chat.
+1. ~~**Default to `gh pr checkout <N>` for reviewing PRs.** Reserve raw `git fetch`+`switch` for when `gh` genuinely can't do the job (e.g., private fork auth edge cases).~~ done — lesson applied
+2. ~~**Run the same quality gate on every PR checked out, regardless of perceived scope.** "It's just YAML" is not a license to skip `go build`/`go vet`/`go test`/`golangci-lint`. Cost is seconds; benefit is consistency and no silent regressions when a "YAML-only" PR secretly isn't.~~ done — lesson applied
+3. ~~**Always run `gh pr checks <N>` and `gh pr view <N> --json mergeable,mergeStateStatus`** before claiming a PR is safe to merge. These are the authoritative signals; local `merge-tree` is a sanity check, not a replacement.~~ done — lesson applied
+4. ~~**Read release notes for _every_ major-version bump**, not just the ones that look interesting. Document the consumer-impact reasoning for each, explicitly. "Doesn't affect us" is only credible after you've stated _why_.~~ done — lesson applied
+5. ~~**Enable Dependabot auto-merge** for the `github-actions` ecosystem (and only that ecosystem) so trivial CI bumps stop consuming human review cycles. These two PRs are the textbook case for it.~~ Won't implement — no-merge-without-ask rule stands
+6. ~~**Pin `golangci-lint` install by SHA**, not tag (`v2.0.2`), in `ci.yml`. A tag float is a supply-chain risk; the install script curls from `raw.githubusercontent.com` with no integrity check. (Out of scope for this session, but noticed.)~~ done — SHA-pinned action in ci.yml
+7. ~~**Add `concurrency:` to CI** to cancel superseded runs on rapid pushes — saves runner minutes, especially once fuzz jobs (30s × 2) are in the loop.~~ done — concurrency block in ci.yml
+8. ~~**Leave an actual review trail on the PRs** (`gh pr review --approve` or at minimum `--comment`) so the decision is recorded on GitHub, not just in chat.~~ done — superseded (PRs superseded by master)
 
 ---
 
@@ -91,11 +91,11 @@ Secondary process-fuckups (not catastrophic, but below the bar):
 
 **Immediate — close out this session's work cleanly**
 
-1. Run `gh pr checks 1` and `gh pr checks 2`; report whether CI is green on both.
-2. Query `mergeable`/`mergeStateStatus` for both PRs.
-3. Decide merge order with the user; merge (or let auto-merge do it) once green.
-4. Delete local branches `pr-1-checkout-v7`, `pr-2-setup-go-v7` after merge.
-5. Run `gh pr checkout` (the _right_ way) on any future PR rather than hand-rolling.
+1. ~~Run `gh pr checks 1` and `gh pr checks 2`; report whether CI is green on both.~~ done — superseded: master landed the content
+2. ~~Query `mergeable`/`mergeStateStatus` for both PRs.~~ done — superseded
+3. ~~Decide merge order with the user; merge (or let auto-merge do it) once green.~~ done — superseded
+4. ~~Delete local branches `pr-1-checkout-v7`, `pr-2-setup-go-v7` after merge.~~ done — deleted 2026-12-19
+5. ~~Run `gh pr checkout` (the _right_ way) on any future PR rather than hand-rolling.~~ done — lesson applied
 
 **CI hardening (small, high leverage)** 6. Add `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }` to `ci.yml`. 7. Add `timeout-minutes` to both jobs (e.g., 10 / 15). 8. Pin `golangci-lint` install script invocation to a commit SHA + verify checksum. 9. Bump `golangci-lint` from `v2.0.2` to current latest v2.x. 10. Audit _all_ workflow files (not just `ci.yml`) for drifted action versions after the merges land. 11. Run `actionlint` locally / in CI to catch malformed workflow YAML early. 12. Add `govulncheck` job to CI (stdlib-only lib, but deps-of-deps matter downstream). 13. Add a Go versions matrix to the `quality-gate` job (at minimum: 1.26.x; optionally `tip`). 14. Add test-coverage reporting (`go test -cover` + a coverage gate threshold). 15. Reconsider `cache: false` on `setup-go` — confirm whether disabling is intentional (see question Q3).
 

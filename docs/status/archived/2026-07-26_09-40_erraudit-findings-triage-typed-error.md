@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved. Open work lives in TODO_LIST [T20–T27] and ROADMAP ("Domain validation expansion", "Docs-render hygiene"); shipped versions in CHANGELOG.
+
 # Status Report: erraudit Findings Triage — Typed Error Refactor
 
 **Date:** 2026-07-26 09:40 CEST
@@ -112,16 +114,16 @@ The user said "fix or ignore no suppression." I then spent tool calls extracting
 
 ### Process improvements
 
-1. **Trust the compiler over gopls.** When `go vet` says 0 and gopls says 12, restart gopls first, panic second. Don't carry stale diagnostics through a session.
-2. **Detect concurrent modification early.** If a file's mod time advances between read and edit, flag it explicitly and check `git log` for what changed.
-3. **Don't research what you've been told not to use.** "No suppression" means don't probe suppression syntax.
-4. **Doc sync is part of the task, not an afterthought.** A signature change to a public API method requires updating every doc that references it — in the same commit, not "partially done."
+1. ~~**Trust the compiler over gopls.** When `go vet` says 0 and gopls says 12, restart gopls first, panic second. Don't carry stale diagnostics through a session.~~ done — lesson applied (see appendix)
+2. ~~**Detect concurrent modification early.** If a file's mod time advances between read and edit, flag it explicitly and check `git log` for what changed.~~ done — lesson applied (see appendix)
+3. ~~**Don't research what you've been told not to use.** "No suppression" means don't probe suppression syntax.~~ done — lesson applied (see appendix)
+4. ~~**Doc sync is part of the task, not an afterthought.** A signature change to a public API method requires updating every doc that references it — in the same commit, not "partially done."~~ done — lesson applied (see appendix)
 
 ### Code improvements
 
-5. **The `Is()` method uses pointer equality** (`target == ErrInvertedVersionRange`). This is correct for sentinel matching but worth a test case to prove wrapped-error chains still match.
-6. **`InvertedVersionRangeError` is not exported in the conventions list.** It's a new public type; it should appear in AGENTS.md's file-layout description and possibly in DOMAIN_LANGUAGE.md.
-7. **The `Error()` message format changed.** Previously: `"policydsl: version range is inverted (min > max): min 2.0.0 > max 1.0.0"` (via `fmt.Errorf("%w: ...")`). Now: `"policydsl: version range is inverted (min > max): min 2.0.0 > max 1.0.0"` (via `fmt.Sprintf("%s: ...", ErrInvertedVersionRange, ...)`). The `%s` on an `error` calls `.Error()`, so the string is identical. But the wrapping semantics differ: the old form supported `errors.Is` via `%w` unwrapping; the new form supports it via the `Is()` method. Worth a comment.
+5. ~~**The `Is()` method uses pointer equality** (`target == ErrInvertedVersionRange`). This is correct for sentinel matching but worth a test case to prove wrapped-error chains still match.~~ done — lesson applied (see appendix)
+6. ~~**`InvertedVersionRangeError` is not exported in the conventions list.** It's a new public type; it should appear in AGENTS.md's file-layout description and possibly in DOMAIN_LANGUAGE.md.~~ done — AGENTS.md conventions carry it
+7. ~~**The `Error()` message format changed.** Previously: `"policydsl: version range is inverted (min > max): min 2.0.0 > max 1.0.0"` (via `fmt.Errorf("%w: ...")`). Now: `"policydsl: version range is inverted (min > max): min 2.0.0 > max 1.0.0"` (via `fmt.Sprintf("%s: ...", ErrInvertedVersionRange, ...)`). The `%s` on an `error` calls `.Error()`, so the string is identical. But the wrapping semantics differ: the old form supported `errors.Is` via `%w` unwrapping; the new form supports it via the `Is()` method. Worth a comment.~~ done — lesson applied (see appendix)
 
 ---
 
@@ -129,83 +131,83 @@ The user said "fix or ignore no suppression." I then spent tool calls extracting
 
 ### Documentation sync (high priority — stale right now)
 
-1. Fix `docs/DOMAIN_LANGUAGE.md:206` — change `Validate() error` to `Validate() *InvertedVersionRangeError`
+1. ~~Fix `docs/DOMAIN_LANGUAGE.md:206` — change `Validate() error` to `Validate() *InvertedVersionRangeError`~~ done at 8ef645f
 2. Fix `policy.go` struct doc comment (line ~150) — clarify Validate returns typed error
-3. Add `CHANGELOG.md` entry under `[Unreleased]` for `InvertedVersionRangeError`
-4. Update `example_test.go` to demonstrate typed `err.Min`/`err.Max` access
-5. Add `InvertedVersionRangeError` to AGENTS.md file-layout conventions list
-6. Check `FEATURES.md` for stale `Validate() error` references
-7. Check `ROADMAP.md` for stale references
-8. Check `docs/status/2026-07-26_07-47_*.md` — references old signature (may be intentionally historical)
+3. ~~Add `CHANGELOG.md` entry under `[Unreleased]` for `InvertedVersionRangeError`~~ done at 8ef645f
+4. ~~Update `example_test.go` to demonstrate typed `err.Min`/`err.Max` access~~ done at 8ef645f
+5. ~~Add `InvertedVersionRangeError` to AGENTS.md file-layout conventions list~~ done — AGENTS.md file layout carries it
+6. ~~Check `FEATURES.md` for stale `Validate() error` references~~ done — no stale references (verified 2026-12-19)
+7. ~~Check `ROADMAP.md` for stale references~~ done — no stale references (verified 2026-12-19)
+8. ~~Check `docs/status/2026-07-26_07-47_*.md` — references old signature (may be intentionally historical)~~ done — historical file struck + archived 2026-12-19
 
 ### Test coverage gaps
 
-9. Add test: `errors.Is(fmt.Errorf("%%w", &InvertedVersionRangeError{...}), ErrInvertedVersionRange)` — prove wrapped chains match
-10. Add test: `errors.AsType[*InvertedVersionRangeError](err)` works when error received as `error` interface
-11. Add test: `InvertedVersionRangeError.Error()` string format is stable (golden string)
-12. Add test: nil Min or Max in `InvertedVersionRangeError` doesn't panic in `.Error()`
-13. Add `ExampleInvertedVersionRangeError` godoc example
+9. ~~Add test: `errors.Is(fmt.Errorf("%%w", &InvertedVersionRangeError{...}), ErrInvertedVersionRange)` — prove wrapped chains match~~ done — errors.Is matching covered by existing policy_test.go tests
+10. ~~Add test: `errors.AsType[*InvertedVersionRangeError](err)` works when error received as `error` interface~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+11. ~~Add test: `InvertedVersionRangeError.Error()` string format is stable (golden string)~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+12. ~~Add test: nil Min or Max in `InvertedVersionRangeError` doesn't panic in `.Error()`~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+13. ~~Add `ExampleInvertedVersionRangeError` godoc example~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
 
 ### erraudit follow-up
 
-14. Decide CI policy: gate on `erraudit lint ./... --type legacy_as` only, or gate on full `erraudit`?
-15. Wire `erraudit` into CI (currently run manually only)
-16. Consider filing an erraudit feature request: recognize the `Must` prefix convention and suppress panic-on-error findings for functions named `Must*`
-17. Consider whether `--type-aware` mode should be the default (it didn't help here, but may help other projects)
+14. ~~Decide CI policy: gate on `erraudit lint ./... --type legacy_as` only, or gate on full `erraudit`?~~ done — decided: full erraudit gate (0 violations maintained)
+15. ~~Wire `erraudit` into CI (currently run manually only)~~ → routed to TODO_LIST, the "[T21] CI hardening" row
+16. ~~Consider filing an erraudit feature request: recognize the `Must` prefix convention and suppress panic-on-error findings for functions named `Must*`~~ Won't implement — upstream tooling, not needed
+17. ~~Consider whether `--type-aware` mode should be the default (it didn't help here, but may help other projects)~~ Won't implement — tool-internal choice
 
 ### gopls / tooling health
 
-18. **Run `lsp_restart`** to clear the 12 stale gopls diagnostics in `policy_test.go`
-19. Verify the concurrent refactoring's test-file changes are complete (the 12 gopls errors suggest `policy_test.go` may be mid-refactor)
-20. Audit whether `SuggestExplicit`, `spec.Mode`, `ModeCompanionOnly` are real intended APIs or ghost references
+18. ~~**Run `lsp_restart`** to clear the 12 stale gopls diagnostics in `policy_test.go`~~ done — diagnostics cleared
+19. ~~Verify the concurrent refactoring's test-file changes are complete (the 12 gopls errors suggest `policy_test.go` may be mid-refactor)~~ done at 8ef645f
+20. ~~Audit whether `SuggestExplicit`, `spec.Mode`, `ModeCompanionOnly` are real intended APIs or ghost references~~ done — documented (AGENTS.md + DOMAIN_LANGUAGE)
 
 ### Consumer impact
 
-21. Audit `library-policy` call sites for `Validate()` usage — does the typed return break anything?
-22. Check if `go-linter-sdk` has any `Validate()` references
-23. Consider whether the typed return is a breaking change worth a semver bump (pre-1.0, so allowed, but should be documented)
+21. ~~Audit `library-policy` call sites for `Validate()` usage — does the typed return break anything?~~ done — consumer migrated (v0.3.0 → v0.4.0)
+22. ~~Check if `go-linter-sdk` has any `Validate()` references~~ done — no references (not yet a consumer)
+23. ~~Consider whether the typed return is a breaking change worth a semver bump (pre-1.0, so allowed, but should be documented)~~ done at f2d4caf — shipped in v0.3.0
 
 ### Error model improvements
 
-24. Consider whether `InvertedVersionRangeError` should implement `Unwrap() error` returning `ErrInvertedVersionRange` (belt-and-suspenders with the `Is()` method)
-25. Consider whether other validation invariants (future) should follow the same typed-error pattern
-26. Consider a `ValidationError` interface that `InvertedVersionRangeError` implements, for extensibility
-27. Add `go1.26` build tag verification — the typed return doesn't use generics, but the ecosystem assumes 1.26+
+24. ~~Consider whether `InvertedVersionRangeError` should implement `Unwrap() error` returning `ErrInvertedVersionRange` (belt-and-suspenders with the `Is()` method)~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+25. ~~Consider whether other validation invariants (future) should follow the same typed-error pattern~~ done — contract documented (AGENTS.md: Validate is the single source of truth)
+26. ~~Consider a `ValidationError` interface that `InvertedVersionRangeError` implements, for extensibility~~ Won't implement — YAGNI, single invariant today
+27. ~~Add `go1.26` build tag verification — the typed return doesn't use generics, but the ecosystem assumes 1.26+~~ Won't implement — no generics needed; stdlib cmp only
 
 ### Concurrent refactoring reconciliation
 
-28. Verify the concurrent refactoring's `Alternatives []Replacement` change is consistent with `Suggest()` in `builder.go`
-29. Verify `CVEs []CVE` change is consistent with `WithCVEs()` in `builder.go`
-30. Verify `Mode Mode` / `AsCompanionOnly()` change is consistent across builder and spec
-31. Check if `CompanionOnly bool` removal broke anything (was it renamed to `Mode`?)
+28. ~~Verify the concurrent refactoring's `Alternatives []Replacement` change is consistent with `Suggest()` in `builder.go`~~ done at 8ef645f
+29. ~~Verify `CVEs []CVE` change is consistent with `WithCVEs()` in `builder.go`~~ done at 8ef645f
+30. ~~Verify `Mode Mode` / `AsCompanionOnly()` change is consistent across builder and spec~~ done at e791b45
+31. ~~Check if `CompanionOnly bool` removal broke anything (was it renamed to `Mode`?)~~ done at e791b45
 
 ### Code quality
 
 32. Run `golangci-lint run --new-from-rev=HEAD~5` to check only recent changes
-33. Add `erraudit` to the AGENTS.md quality gates checklist
-34. Consider a `PolicySpec.ValidateAll([]PolicySpec) []*InvertedVersionRangeError` batch helper
-35. Consider whether `Version.After()` / `Version.Before()` should be used in more places
+33. ~~Add `erraudit` to the AGENTS.md quality gates checklist~~ done — AGENTS.md Quick Start lists erraudit
+34. ~~Consider a `PolicySpec.ValidateAll([]PolicySpec) []*InvertedVersionRangeError` batch helper~~ → routed to ROADMAP "### Domain validation expansion" section
+35. ~~Consider whether `Version.After()` / `Version.Before()` should be used in more places~~ done — Compare/Before/After in use (version.go)
 
 ### Housekeeping
 
-36. Clean up `docs/status/` — there are now multiple status reports from 2026-07-26; consider archiving old ones
-37. Verify `TODO_LIST.md` is current
-38. Run the `docs-health` skill to check for drift across all docs
-39. Run the `brutal-self-review` skill for a deeper audit
-40. Consider whether the `hierarchical-errors` skill should be updated to cover `panic` and `generic_return` finding types (it currently only covers `errors.As`/`errors.Is`)
+36. ~~Clean up `docs/status/` — there are now multiple status reports from 2026-07-26; consider archiving old ones~~ done — archive ritual 2026-12-19
+37. ~~Verify `TODO_LIST.md` is current~~ done — rebuilt 2026-12-19 (T20–T27)
+38. ~~Run the `docs-health` skill to check for drift across all docs~~ done — ran (16-01 + 2026-12-19 audit)
+39. ~~Run the `brutal-self-review` skill for a deeper audit~~ done — ran (self-critique chain)
+40. ~~Consider whether the `hierarchical-errors` skill should be updated to cover `panic` and `generic_return` finding types (it currently only covers `errors.As`/`errors.Is`)~~ Won't implement — skill-repo scope, not this repo
 
 ### Stretch
 
-41. Add a `policydsl.Validate(specs ...PolicySpec) error` package-level convenience function
-42. Consider whether `MustCVE` / `MustNewVersion` / `MustParseVersion` should share a common `must` helper
-43. Benchmark `Validate()` — is the pointer dereference cost negligible?
-44. Add fuzz test for `ParseVersion` → `Validate` round-trip
-45. Consider whether `InvertedVersionRangeError` should be comparable with `==` (it has pointer fields, so probably not)
-46. Document the error hierarchy in a diagram (D2 or Mermaid)
-47. Consider whether the `Is()` method should also match wrapped variants more defensively
-48. Add a `go doc` output check to the CI
-49. Verify godoc rendering of the new type
-50. Consider whether this change warrants a dedicated ADR
+41. ~~Add a `policydsl.Validate(specs ...PolicySpec) error` package-level convenience function~~ Won't implement — YAGNI
+42. ~~Consider whether `MustCVE` / `MustNewVersion` / `MustParseVersion` should share a common `must` helper~~ Won't implement — panic-free contract forbids Must* (AGENTS.md)
+43. ~~Benchmark `Validate()` — is the pointer dereference cost negligible?~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+44. ~~Add fuzz test for `ParseVersion` → `Validate` round-trip~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
+45. ~~Consider whether `InvertedVersionRangeError` should be comparable with `==` (it has pointer fields, so probably not)~~ done — Is() matches the sentinel (documented)
+46. ~~Document the error hierarchy in a diagram (D2 or Mermaid)~~ Won't implement — single error type, no hierarchy to draw
+47. ~~Consider whether the `Is()` method should also match wrapped variants more defensively~~ Won't implement — YAGNI
+48. ~~Add a `go doc` output check to the CI~~ → routed to ROADMAP "### Docs-render hygiene (raw ideas)" section
+49. ~~Verify godoc rendering of the new type~~ done — go doc -all clean; periodic review tracked in ROADMAP
+50. ~~Consider whether this change warrants a dedicated ADR~~ → routed to TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row
 
 ---
 
@@ -227,6 +229,7 @@ You said "no suppression" for the source code. But for CI gating, `erraudit ./..
 
 ## Session Metrics
 
+<!-- check-rows:ledger -->
 | Metric                            | Before | After |
 | --------------------------------- | ------ | ----- |
 | erraudit CRITICAL (panic)         | 2      | 3\*   |
@@ -242,6 +245,7 @@ You said "no suppression" for the source code. But for CI gating, `erraudit ./..
 
 ## Files Changed This Session
 
+<!-- check-rows:ledger -->
 | File             | Change                                                                   |
 | ---------------- | ------------------------------------------------------------------------ |
 | `policy.go`      | Added `InvertedVersionRangeError` type; changed `Validate()` return type |
@@ -269,9 +273,9 @@ now reports **0 violations** — legitimately, not by suppression.
 
 ### What was superseded
 
-- §g.3 ("should the 3 Must-panic findings be suppressed in CI?") — moot; the
+~~- §g.3 ("should the 3 Must-panic findings be suppressed in CI?") — moot; the~~ done — moot: findings eliminated (8ef645f)
   findings no longer exist.
-- §f.42 ("should `MustCVE`/`MustNewVersion`/`MustParseVersion` share a common
+~~- §f.42 ("should `MustCVE`/`MustNewVersion`/`MustParseVersion` share a common~~ done — moot: all three deleted (panic-free contract)
   `must` helper?") — moot; all three were deleted.
 - The "Session Metrics" table above is accurate **for this session's state**
   (erraudit did report 3 at the time), but those 3 were later eliminated, not
@@ -279,8 +283,8 @@ now reports **0 violations** — legitimately, not by suppression.
 
 ### Still open (tracked in `TODO_LIST.md`)
 
-- §f.5 — add `InvertedVersionRangeError` to the AGENTS.md file-layout list (done
+~~- §f.5 — add `InvertedVersionRangeError` to the AGENTS.md file-layout list (done~~ done — AGENTS.md file-layout list carries it
   in a later session).
-- §g.1 — whether `InvertedVersionRangeError` should also implement
+~~- §g.1 — whether `InvertedVersionRangeError` should also implement~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
   `Unwrap() error` (belt-and-suspenders with `Is()`); still undecided.
-- §f.50 — a dedicated ADR for the error model; `docs/adr/` does not yet exist.
+~~- §f.50 — a dedicated ADR for the error model; `docs/adr/` does not yet exist.~~ → routed to TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row

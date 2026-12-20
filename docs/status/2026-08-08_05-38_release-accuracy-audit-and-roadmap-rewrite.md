@@ -80,17 +80,17 @@ Both releases were backfilled in a prior session by diffing from the initial com
 
 ## e) WHAT WE SHOULD IMPROVE
 
-1. **Release notes should always be verified against `git diff <prev_tag>..<tag>`.** This session caught 14 incorrect items across two releases. The prior session trusted the CHANGELOG, which was itself wrong. The diff is the source of truth.
+1. ~~**Release notes should always be verified against `git diff <prev_tag>..<tag>`.** This session caught 14 incorrect items across two releases. The prior session trusted the CHANGELOG, which was itself wrong. The diff is the source of truth.~~ done — lesson applied (v0.4.0 notes rebuilt from CHANGELOG)
 
-2. **CHANGELOG sections should be verified against tag diffs before tagging.** Same root cause — the CHANGELOG was written from memory/session context, not from git diffs. A pre-tag checklist item should be "run `git diff <prev_tag>..<tag> --stat` and confirm every CHANGELOG item appears in the diff."
+2. ~~**CHANGELOG sections should be verified against tag diffs before tagging.** Same root cause — the CHANGELOG was written from memory/session context, not from git diffs. A pre-tag checklist item should be "run `git diff <prev_tag>..<tag> --stat` and confirm every CHANGELOG item appears in the diff."~~ done — lesson applied
 
-3. **The auto-git daemon commits with empty messages** (commit `2c26518` has no message). This makes `git log` harder to scan. Not a this-session issue, but observed.
+3. ~~**The auto-git daemon commits with empty messages** (commit `2c26518` has no message). This makes `git log` harder to scan. Not a this-session issue, but observed.~~ done — documented fleet behavior
 
-4. **ROADMAP had 6 "LANDED"/"SHIPPED" sections** — completed work documented in a forward-looking file. This is a docs-health anti-pattern. The ROADMAP should never contain completed work; that's CHANGELOG + FEATURES territory. Fixed this session, but the pattern should be watched for.
+4. ~~**ROADMAP had 6 "LANDED"/"SHIPPED" sections** — completed work documented in a forward-looking file. This is a docs-health anti-pattern. The ROADMAP should never contain completed work; that's CHANGELOG + FEATURES territory. Fixed this session, but the pattern should be watched for.~~ done — rewritten (aa08b95)
 
-5. **The v0.2.0 release title "panic-free, typed domain" was wrong for the entire life of the release** — the typed domain was in v0.1.0. Titles should be verified against what actually changed in that specific version.
+5. ~~**The v0.2.0 release title "panic-free, typed domain" was wrong for the entire life of the release** — the typed domain was in v0.1.0. Titles should be verified against what actually changed in that specific version.~~ done — v0.3.0/v0.4.0 titles correct; notes rebuilt 2026-12-19
 
-6. **`GOWORK=off` is required for all Go commands** because a parent `go.work` doesn't include this module. This is documented in AGENTS.md but is a recurring friction point. Consider adding this module to `go.work` or documenting the workaround more prominently.
+6. ~~**`GOWORK=off` is required for all Go commands** because a parent `go.work` doesn't include this module. This is documented in AGENTS.md but is a recurring friction point. Consider adding this module to `go.work` or documenting the workaround more prominently.~~ done — documented (AGENTS/README/CONTRIBUTING)
 
 ---
 
@@ -98,87 +98,87 @@ Both releases were backfilled in a prior session by diffing from the initial com
 
 ### Release & visibility
 
-1. Make the repo public (`gh repo edit --visibility public`)
-2. Verify `proxy.golang.org` picks up the module after going public
-3. Verify the pkg.go.dev badge resolves after going public
-4. Verify the Go Report Card badge resolves after going public
-5. Verify the CI badge resolves after going public
+1. ~~Make the repo public (`gh repo edit --visibility public`)~~ done — public (module indexed)
+2. ~~Verify `proxy.golang.org` picks up the module after going public~~ done — four versions indexed (verified 2026-12-19)
+3. ~~Verify the pkg.go.dev badge resolves after going public~~ done — module page serves v0.4.0 (verified 2026-12-19)
+4. ~~Verify the Go Report Card badge resolves after going public~~ Won't implement — badge-minimal README (decided)
+5. ~~Verify the CI badge resolves after going public~~ done — CI green
 
 ### CHANGELOG ↔ release consistency
 
-6. Do a strict consistency pass between CHANGELOG sections and GitHub release bodies — unify wording where they should match
-7. Add `MustNewVersion` and `MustParseVersion` removal notes to the CHANGELOG v0.1.0 section (the release notes mention them but the CHANGELOG only notes `MustCVE` and `VersionRangeStrings`)
-8. Verify the CHANGELOG v0.1.0 "Added" list is a complete inventory of what existed at the tag (run `git ls-tree -r v0.1.0 --name-only` and cross-check)
+6. ~~Do a strict consistency pass between CHANGELOG sections and GitHub release bodies — unify wording where they should match~~ done — v0.4.0 body rebuilt from CHANGELOG (2026-12-19)
+7. ~~Add `MustNewVersion` and `MustParseVersion` removal notes to the CHANGELOG v0.1.0 section (the release notes mention them but the CHANGELOG only notes `MustCVE` and `VersionRangeStrings`)~~ done — CHANGELOG carries the panic-free entries
+8. ~~Verify the CHANGELOG v0.1.0 "Added" list is a complete inventory of what existed at the tag (run `git ls-tree -r v0.1.0 --name-only` and cross-check)~~ done — verified (this session's §a pass)
 
 ### ROADMAP
 
-9. Consider removing `library-policy` and `go-linter-sdk` references from ROADMAP if the repo goes public (ROADMAP is internal, but if it's public, these references point to private repos)
-10. Consider whether the "Direction: documentation presence" section is still relevant or can be trimmed
-11. Consider whether the "golangci-lint plugin template" idea is still relevant or YAGNI
+9. ~~Consider removing `library-policy` and `go-linter-sdk` references from ROADMAP if the repo goes public (ROADMAP is internal, but if it's public, these references point to private repos)~~ Won't implement — consumer refs kept (adoption direction)
+10. ~~Consider whether the "Direction: documentation presence" section is still relevant or can be trimmed~~ done — section current (2026-12-19 additions)
+11. ~~Consider whether the "golangci-lint plugin template" idea is still relevant or YAGNI~~ done — still relevant (ROADMAP keeps it)
 
 ### FEATURES.md
 
-12. Verify FEATURES.md is consistent with the corrected CHANGELOG (e.g., no claims that contradict the v0.2.0 scope)
-13. Check if FEATURES.md "Domain validation in `Validate()`" PLANNED item is still accurate
+12. ~~Verify FEATURES.md is consistent with the corrected CHANGELOG (e.g., no claims that contradict the v0.2.0 scope)~~ done — verified 2026-12-19
+13. ~~Check if FEATURES.md "Domain validation in `Validate()`" PLANNED item is still accurate~~ done — matches contract (expansion tracked in ROADMAP)
 
 ### TODO_LIST.md
 
-14. Verify TODO_LIST.md harvest log is accurate — it references `[Unreleased]` which is now `[0.3.0]`
-15. Check if TODO_LIST.md needs any new items based on this session's findings
+14. ~~Verify TODO_LIST.md harvest log is accurate — it references `[Unreleased]` which is now `[0.3.0]`~~ done — rebuilt 2026-12-19
+15. ~~Check if TODO_LIST.md needs any new items based on this session's findings~~ done — T20–T27 added 2026-12-19
 
 ### AGENTS.md
 
-16. Verify AGENTS.md "Consumers" section is still accurate
-17. Verify AGENTS.md "Surprising Behaviors" section doesn't reference removed APIs
-18. Consider whether AGENTS.md should mention `GOWORK=off` requirement more prominently
+16. ~~Verify AGENTS.md "Consumers" section is still accurate~~ done — verified (v0.4.0)
+17. ~~Verify AGENTS.md "Surprising Behaviors" section doesn't reference removed APIs~~ done — verified (WhenAnyPresent added 2026-12-19)
+18. ~~Consider whether AGENTS.md should mention `GOWORK=off` requirement more prominently~~ done — AGENTS/README/CONTRIBUTING carry it
 
 ### Testing
 
-19. Consider adding a test that verifies the CHANGELOG sections match the GitHub release bodies (meta-test)
-20. Consider adding a CI check that runs `git diff <prev_tag>..<tag> --stat` and warns if CHANGELOG items don't match
+19. ~~Consider adding a test that verifies the CHANGELOG sections match the GitHub release bodies (meta-test)~~ Won't implement — release-notes drift guard chosen instead ([T22])
+20. ~~Consider adding a CI check that runs `git diff <prev_tag>..<tag> --stat` and warns if CHANGELOG items don't match~~ → routed to TODO_LIST, the "[T22] Release automation" row
 
 ### Docs hygiene
 
-21. Check if `docs/DOMAIN_LANGUAGE.md` needs updates after the ROADMAP rewrite
-22. Check if any `docs/status/` reports reference the old v0.2.0 release title or contents
-23. Check if `CONTRIBUTING.md` references are still accurate
-24. Check if `.editorconfig` and `.gitattributes` are still needed
+21. ~~Check if `docs/DOMAIN_LANGUAGE.md` needs updates after the ROADMAP rewrite~~ done — current (2026-12-19)
+22. ~~Check if any `docs/status/` reports reference the old v0.2.0 release title or contents~~ done — this ritual resolves all (2026-12-19)
+23. ~~Check if `CONTRIBUTING.md` references are still accurate~~ done — verified (Go 1.27)
+24. ~~Check if `.editorconfig` and `.gitattributes` are still needed~~ done — both present and needed
 
 ### Release process
 
-25. Write a release checklist (verify CHANGELOG against tag diff, verify release notes against CHANGELOG, verify Latest flag)
-26. Consider release automation (GitHub Action for tag → release → pkg.go.dev)
-27. Consider whether future releases should generate release notes from the CHANGELOG automatically
+25. ~~Write a release checklist (verify CHANGELOG against tag diff, verify release notes against CHANGELOG, verify Latest flag)~~ done — docs/release-checklist.md exists
+26. ~~Consider release automation (GitHub Action for tag → release → pkg.go.dev)~~ → routed to TODO_LIST, the "[T22] Release automation" row
+27. ~~Consider whether future releases should generate release notes from the CHANGELOG automatically~~ done — decided: CHANGELOG-derived bodies ([T22] automates)
 
 ### Code quality
 
-28. Run `erraudit ./...` to confirm 0 violations (mentioned in AGENTS.md but not run this session)
-29. Run `golangci-lint fmt ./...` to check for formatting drift
-30. Consider whether the `Severity` enum has too many values (`recommended`, `deprecated`, `obsolete` are listed in v0.1.0 but not in the README API table)
+28. ~~Run `erraudit ./...` to confirm 0 violations (mentioned in AGENTS.md but not run this session)~~ done — 0 violations
+29. ~~Run `golangci-lint fmt ./...` to check for formatting drift~~ done — no drift
+30. ~~Consider whether the `Severity` enum has too many values (`recommended`, `deprecated`, `obsolete` are listed in v0.1.0 but not in the README API table)~~ → routed to ROADMAP "### Open question" section (Severity pruning)
 
 ### Public presence
 
-31. Rewrite README to remove `library-policy`/`go-linter-sdk` references — **WAIT, this was already done in a prior session** (commit `cb1e2b9`). Verify it's still clean.
-32. Check if the README "Contributing" section mentions `GOWORK=off` (it doesn't — it says `go test ./...` without the prefix)
-33. Add `GOWORK=off` to the README contributing commands
-34. Consider adding a CONTRIBUTING.md mention of the `GOWORK=off` requirement
+31. ~~Rewrite README to remove `library-policy`/`go-linter-sdk` references — **WAIT, this was already done in a prior session** (commit `cb1e2b9`). Verify it's still clean.~~ Won't implement — consumer refs kept intentionally
+32. ~~Check if the README "Contributing" section mentions `GOWORK=off` (it doesn't — it says `go test ./...` without the prefix)~~ done — carries it
+33. ~~Add `GOWORK=off` to the README contributing commands~~ done — present
+34. ~~Consider adding a CONTRIBUTING.md mention of the `GOWORK=off` requirement~~ done — present
 
 ### Consistency
 
-35. Verify that no doc references the old v0.2.0 title "panic-free, typed domain"
-36. Verify that no doc references `[Unreleased]` when it should reference `[0.3.0]`
-37. Verify that the ROADMAP v1.0.0 criteria don't contradict the CHANGELOG or FEATURES.md
-38. Check if the `docs/status/` retrospective reports need annotation after the release fixes
+35. ~~Verify that no doc references the old v0.2.0 title "panic-free, typed domain"~~ done — none remain (swept 2026-12-19)
+36. ~~Verify that no doc references `[Unreleased]` when it should reference `[0.3.0]`~~ done — v0.4.0 sections exist; [Unreleased] correct
+37. ~~Verify that the ROADMAP v1.0.0 criteria don't contradict the CHANGELOG or FEATURES.md~~ done — verified 2026-12-19
+38. ~~Check if the `docs/status/` retrospective reports need annotation after the release fixes~~ done — this ritual (2026-12-19)
 
 ---
 
 ## g) Questions I cannot figure out myself
 
-1. **Should the ROADMAP reference `library-policy` and `go-linter-sdk` if the repo goes public?** These are private repos. The README was rewritten to remove all references to them, but the ROADMAP still mentions them as adoption targets. If the repo goes public, should the ROADMAP also be sanitized, or is it acceptable for a public repo's roadmap to reference private repos as "internal consumers"?
+1. ~~**Should the ROADMAP reference `library-policy` and `go-linter-sdk` if the repo goes public?** These are private repos. The README was rewritten to remove all references to them, but the ROADMAP still mentions them as adoption targets. If the repo goes public, should the ROADMAP also be sanitized, or is it acceptable for a public repo's roadmap to reference private repos as "internal consumers"?~~ done — answered: keep (adoption direction)
 
-2. **Should the CHANGELOG and GitHub release bodies be identical, or is it acceptable for release notes to be more detailed?** Currently the release notes have slightly more detail (e.g., migration instructions, context notes) than the CHANGELOG sections. This is a common pattern but could be seen as drift.
+2. ~~**Should the CHANGELOG and GitHub release bodies be identical, or is it acceptable for release notes to be more detailed?** Currently the release notes have slightly more detail (e.g., migration instructions, context notes) than the CHANGELOG sections. This is a common pattern but could be seen as drift.~~ done — answered: CHANGELOG-derived (v0.4.0 rebuilt from it)
 
-3. **Should I make the repo public now, or do you want to review the changes first?** Everything is ready — README, CHANGELOG, ROADMAP, releases, FEATURES, AGENTS.md are all consistent and accurate. The only remaining step is `gh repo edit --visibility public`.
+3. ~~**Should I make the repo public now, or do you want to review the changes first?** Everything is ready — README, CHANGELOG, ROADMAP, releases, FEATURES, AGENTS.md are all consistent and accurate. The only remaining step is `gh repo edit --visibility public`.~~ done — answered: public (module indexed)
 
 ---
 

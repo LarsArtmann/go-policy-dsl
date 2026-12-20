@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved. Open work lives in TODO_LIST [T20–T27] and ROADMAP ("Docs-render hygiene", "Release automation", "golangci-lint plugin template"); shipped versions in CHANGELOG.
+
 # Status Report — 2026-07-26 07:09 CEST
 
 **Session scope:** Full code review of `go-policy-dsl` → self-critique of that review.
