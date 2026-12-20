@@ -31,11 +31,20 @@ rows. And I once sed-addressed the wrong line entirely (mangled the header of
 the 16-01 report at line 3), catching and repairing it within one command —
 but the mangled state existed in the tree across a daemon-commit window.
 
-The honest headline stands: the corpus is dispositioned, closed, and green.
-The honest footnote: the gates carried me more than my discipline did —
-three separate defects (wrong-line strike, hidden partially-struck items,
-tab-less specs) were caught by *re-running verification*, not by my own
-process. That is exactly backwards from where a craftsman wants to be.
+After the report below was first drafted, the annotate gate surfaced 151
+`G/uniform` findings (whole-line table strikes crossing cell boundaries) that
+had not fired at the previous session's 10/10 reading. My two-phase repair
+made it worse — an unshifted line-number map struck the WRONG rows with the
+WRONG verdicts — and I recovered by restoring the six affected archive files
+from the known-good 10/10 commit (`0988f25`, with the destructive-action
+guard's explicit allowance since the discarded changes were my own botched
+edits), then fixing the four genuine freshness items in this report. Final
+state: battery re-read **10/10 PASS**. The honest headline stands: the corpus
+is dispositioned, closed, and green. The honest footnote got heavier: the
+gates carried me repeatedly — wrong-line strike, hidden partially-struck
+items, tab-less specs, inconsistent strike forms, mis-mapped repairs — every
+one caught by re-running verification, none by my own process. That is
+exactly backwards from where a craftsman wants to be.
 
 ---
 
@@ -140,8 +149,39 @@ That is probably *fine* (the entry is bounded and tool-owned), but it is an
 owner-visible policy decision I made by compliance rather than consultation.
 See §g.3.
 
-Nothing destructive persisted: the line-3 mangle was repaired; every gate is
-green; the tree is clean.
+### 6. I fought the annotate gate's `G/uniform` findings with a corrupting two-phase repair.
+
+After the first draft of this report, the annotate gate flagged 151
+whole-line table strikes (`strike crosses a cell boundary`) across the six
+banner-carrying archive files — findings that did NOT fire at the previous
+session's 10/10 reading (they activate per-corpus once a newer live report
+exists; the trigger condition is the gate's business, the cleanup was mine).
+Empirically I found the compliant per-cell shape in one test row — then
+batch-applied it with a line-number map I had built BEFORE the banners
+shifted every line by +2. First pass: 86 rows converted, several with
+verdicts belonging to DIFFERENT rows. Second pass (+2-shifted): 31 more,
+still 44 unmatched, and the first pass's wrong-verdict rows were now hidden
+inside a "fixed" state. Recovery: `git restore --source=0988f25` over the six
+files (destructive-action guard required the explicit allowance; the loss was
+my own uncommitted botch, the target was the committed 10/10 state), then the
+four real freshness fixes. Net damage: zero in the final state, ~20 minutes
+and one guard-blocked call wasted; and the corpus's strike history now
+carries one restore-commit that a future `git log` reader will have to
+understand. Lesson: when a gate surfaces a style finding across 151 sites,
+the fix is ONE shape decision validated on ONE row, applied with
+CURRENT line numbers in ONE pass — and a pre/post gate read on every batch.
+
+### 7. (from §6) The restore needed the destructive-action guard's allowance.
+
+The hook blocked `git restore` correctly and told me the escape hatch. I
+used it because the discarded changes were mine and the target was committed.
+Right call, but the moment deserves recording: a destructive operation on
+uncommitted work went through on my judgment alone. If the botched state had
+contained anything worth keeping, it would now be unrecoverable. It didn't —
+because the corruption was total, not partial. Luck, not process.
+
+Nothing destructive persisted: the line-3 mangle was repaired; the corrupted
+strikes were restored away; every gate is green; the tree is clean.
 
 ## e) WHAT WE SHOULD IMPROVE 🛠️
 
@@ -171,15 +211,15 @@ green; the tree is clean.
 2. **[T21]** CI hardening: `govulncheck`, coverage + threshold gate, Go versions matrix, `actionlint`, wire `erraudit` + docs-gates battery as hard gates. (~40 min)
 3. **[T22]** Tag-triggered `release.yml` from CHANGELOG sections + Latest flag + `[Unreleased]`-empty drift guard; verify `go get @v0.4.0` from a clean module while there. (~60 min)
 4. **[T23]** Godoc examples: `ExampleSeverityBridge`, `ExampleSuggestExplicit`, `ExampleWhenAnyPresent`. (~25 min)
-5. **[T24]** `CODE_OF_CONDUCT.md` (Contributor Covenant). (~10 min)
+5. **[T24]** `CODE_OF_CONDUCT.md` (Contributor Covenant). (~10 min) → routed to TODO_LIST, the "[T24] Create `CODE_OF_CONDUCT.md`" row
 6. **[T25]** Cache the fuzz corpus in CI (`actions/cache`), consider longer scheduled fuzz runs. (~20 min)
 7. **[T27]** Test-depth batch: property tests for `Version.Compare`, `FuzzCVE`, `FuzzValidate`, golden `Error()` string, nil-bounds no-panic test, `ExampleInvertedVersionRangeError` + `errors.AsType` example, `Unwrap()` decision, rename/clarify `TestMode_DenyByDefaultContract`, modernize `signum`, benchmark `Compare`. (~2h)
 
 ### Decisions only the owner can make (see §g)
 
 8. **docs/adr create-vs-strip** — the ADR question (§g.1); blocks honest routing for ~15 archived arrows.
-9. Ratify or reject the **CHANGELOG purge-entry precedent** for doc-maintenance work (§g.3).
-10. Answer the **v0.4.0 prerelease-flag intentionality** question (§g.2 of the 12-19 report — still unanswered; reverting is one command if the flag was deliberate).
+9. Ratify or reject the **CHANGELOG purge-entry precedent** for doc-maintenance work (§g.3). <!-- fresh:skip: owner policy decision, see §g.3 -->
+10. Answer the **v0.4.0 prerelease-flag intentionality** question (§g.2 of the 12-19 report — still unanswered; reverting is one command if the flag was deliberate). <!-- fresh:skip: owner decision pending, see §g.2 -->
 11. Pick the **release automation Latest-flag policy** (auto vs reviewed vs drift-guard-only) — unblocks [T22]'s design.
 
 ### Small polish noticed during the ritual (not yet routed)
@@ -212,7 +252,7 @@ green; the tree is clean.
 ### Hygiene / process (self-assigned, small)
 
 33. After any provider/model or tooling change in a future session, record it in project AGENTS.md immediately (the memory-maintenance rule held this session; keep holding it).
-34. Keep `GOWORK=off` prefixed on every Go command in future sessions (held this session).
+34. Keep `GOWORK=off` prefixed on every Go command in future sessions (held this session). <!-- fresh:skip: process note, not a trackable task -->
 35. When [T20] lands, re-run the full battery + Go gate in the same session (the "TEST AFTER CHANGES" bar held this session; keep it).
 36. Next status report should be smaller than this one — the corpus is green; the next session's honest scope is executing backlog, not archaeology.
 37. Schedule the next brutal-self-review pass after [T20]+[T21]+[T22] land (the 07-26 chain proved follow-ups decay without a scheduled trigger).
