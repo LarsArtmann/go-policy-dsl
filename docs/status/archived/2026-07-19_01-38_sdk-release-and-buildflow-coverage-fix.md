@@ -35,7 +35,7 @@ passed`.
 
 | #  | Item | Evidence                                                                          |
 | -- | ---- | --------------------------------------------------------------------------------- |
-| ~~ | 1    | Root-caused the `test-coverage` failure                                           |
+| | 1 | ~~Root-caused the `test-coverage` failure~~ NOT-DO — BuildFlow repo scope (appendix) |
 | ~~ | 2    | Implemented `ensureCoverProfileOutputDir()` in BuildFlow                          |
 | ~~ | 3    | Added unit test for the helper                                                    |
 | ~~ | 4    | Verified BuildFlow providers package                                              |
