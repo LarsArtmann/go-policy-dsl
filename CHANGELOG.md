@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Docs maintenance: completed the TODO_LIST [T26] archive ritual — all 13 status reports plus the v0.2.0 HTML retrospective moved to `docs/status/archived/` with every item dispositioned (see `archived/MANIFEST.md` and `docs/status/README.md`).
+
+- TODO_LIST purge (2026-12-20): **[T26] Annotate + archive the 2026-07-26 status-report batch (docs-health cadence).** — DONE 2026-12-19 — all 13 .md reports + the 18-02 HTML archived to `docs/status/archived/` (every item struck with a verdict, `check-rows --strict` + `bare-rows` clean pre-move, manifest + README written); the docs/adr create-vs-strip decision it carried is now the only open thread, owned by the owner (§g.2 of the 2026-12-19 report)
+
 ## [0.4.0] - 2026-11-04
 
 ### Added

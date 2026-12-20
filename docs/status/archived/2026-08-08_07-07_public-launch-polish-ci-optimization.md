@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved or routed. Open work lives in TODO_LIST [T20–T27] and ROADMAP ("Branch protection", "Public presence", "Public docs website").
+
 # Status Report — 2026-08-08 07:07
 
 ## Session scope
@@ -198,6 +200,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 
 ## Summary
 
+<!-- check-rows:ledger -->
 | Area                  | State                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | Historical docs audit | Clean — no secrets, private repo refs acceptable             |

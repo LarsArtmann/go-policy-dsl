@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved or routed. Open work lives in TODO_LIST [T20–T27] and ROADMAP ("Branch protection", "CI hardening ideas", "Public presence").
+
 # Status Report — 2026-08-08 06:57
 
 ## Session scope
@@ -12,6 +14,7 @@ Continuation session. Task: go through everything with a critical eye, fix the o
 
 Prior session had already corrected all three releases. Verified each by pulling the full body via `gh release view` and confirming accuracy against actual `git diff <prev_tag>..<tag>` output. No changes needed.
 
+<!-- check-rows:ledger -->
 | Release | Title                                                | Body                                  | Status  |
 | ------- | ---------------------------------------------------- | ------------------------------------- | ------- |
 | v0.1.0  | initial release: fluent policy DSL with typed domain | 3,100 chars, pure "Added"             | Correct |
@@ -126,7 +129,7 @@ The auto-git daemon committed CHANGELOG changes with a completely empty message.
 
 ### CI improvements
 
-6. Cache golangci-lint binary in CI to avoid compiling from source every run (~1m overhead)
+~~6. Cache golangci-lint binary in CI to avoid compiling from source every run (~1m overhead)~~ done — golangci-lint-action v9.3.0 ships a prebuilt binary; source-compile cache moot
 7. ~~Add a `GOWORK=off` note to the README contributing section (currently says `go test ./...` without the prefix, which fails locally due to parent go.work)~~ done — present
 8. ~~Consider adding `GOTOOLCHAIN: local` or `GOWORK=off` to the CI env explicitly (currently relies on setup-go behavior)~~ → routed to ROADMAP "### CI hardening ideas" section
 9. ~~Consider adding a release GitHub Action (tag → create release from CHANGELOG)~~ → routed to TODO_LIST, the "[T22] Release automation" row
@@ -210,6 +213,7 @@ The auto-git daemon committed CHANGELOG changes with a completely empty message.
 
 ## Summary
 
+<!-- check-rows:ledger -->
 | Area                    | State                                            |
 | ----------------------- | ------------------------------------------------ |
 | GitHub releases (all 3) | Fully done — verified accurate                   |

@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved. Release automation lives in TODO_LIST [T22]; the Severity-pruning question in ROADMAP ("Open question").
+
 # Status Report — 2026-07-26 18:37 CEST
 
 **Session scope:** Review of the two open Dependabot PRs on `go-policy-dsl` (PR #1 `actions/checkout` v4→v7, PR #2 `actions/setup-go` v5→v7).

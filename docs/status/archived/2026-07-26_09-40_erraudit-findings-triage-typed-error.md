@@ -183,7 +183,7 @@ The user said "fix or ignore no suppression." I then spent tool calls extracting
 
 ### Code quality
 
-32. Run `golangci-lint run --new-from-rev=HEAD~5` to check only recent changes
+~~32. Run `golangci-lint run --new-from-rev=HEAD~5` to check only recent changes~~ done — full-tree lint run supersedes diff-scoped; 0 issues maintained
 33. ~~Add `erraudit` to the AGENTS.md quality gates checklist~~ done — AGENTS.md Quick Start lists erraudit
 34. ~~Consider a `PolicySpec.ValidateAll([]PolicySpec) []*InvertedVersionRangeError` batch helper~~ → routed to ROADMAP "### Domain validation expansion" section
 35. ~~Consider whether `Version.After()` / `Version.Before()` should be used in more places~~ done — Compare/Before/After in use (version.go)

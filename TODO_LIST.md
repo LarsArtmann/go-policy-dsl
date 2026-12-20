@@ -56,7 +56,6 @@ here. Vague or unbounded ideas belong in `ROADMAP.md`, not here.
   `actions/cache` on the fuzz cache directory (or upload/download-artifact).
   Source: `docs/status/2026-07-26_16-31_todo-list-execution-self-critique.md` §c.3. (~20 min)
 
-- **[T26] Annotate + archive the 2026-07-26 status-report batch (docs-health cadence).**
   14 live reports sit in `docs/status/` (incl. the 18-02 HTML retrospective,
   which needs a dated resolution notice); the oldest (2026-07-19) is ~5 months
   past the 21-day fleet cadence. The 2026-07-26 files carry Resolution

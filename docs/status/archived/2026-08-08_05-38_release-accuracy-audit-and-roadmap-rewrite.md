@@ -1,3 +1,5 @@
+> **Live remainder:** none — every item resolved or decided. Release automation in TODO_LIST [T22]; Severity pruning in ROADMAP ("Open question").
+
 # Status Report — 2026-08-08 05:38
 
 ## Session scope
@@ -184,6 +186,7 @@ Both releases were backfilled in a prior session by diffing from the initial com
 
 ## Summary
 
+<!-- check-rows:ledger -->
 | Area                            | State                                                           |
 | ------------------------------- | --------------------------------------------------------------- |
 | ROADMAP.md                      | Fully done — forward-looking only, committed                    |
