@@ -38,8 +38,8 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 | | 1 | ~~Verified `library-policy` does NOT import `go-policy-dsl` (rename + retype both safe)~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 2 | ~~Annotated the stale 2026-07-19 status report non-destructively~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 3 | ~~Rewrote `CHANGELOG.md` with a real `[Unreleased]` entry (rename, retype, Version, Validate, tests, CI, templates)~~ done — verified in-tree 2026-12-19 (Evidence column) |
-| ~~ | 4    | Created `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md`                                                                                                                                                      |
-| ~~ | 5    | Added `Builder` method-naming convention comment block in code                                                                                                                                                                      |
+| | 4 | ~~Created `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md`~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 5 | ~~Added `Builder` method-naming convention comment block in code~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 6 | ~~Designed + implemented the typed `Version` domain (`version.go`): `Version{Major,Minor,Patch}`, `NewVersion`, `ParseVersion`, ~~`Must*` variants~~ done at 8ef645f, `Compare`/`Before`/`After`/`Equal`, sign rejection, round-trip~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 7 | ~~Retyped `PolicySpec.VersionMin/Max` `string` → `*Version`; ~~`VersionRange` panics on inversion~~ done at 8ef645f; ~~added `VersionRangeStrings` convenience~~ done at 8ef645f; `VersionRange` now defers inversion to `Validate()`~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 8 | ~~Added `PolicySpec.Validate() error` (structural invariant check) + `ErrInvertedVersionRange`~~ done — verified in-tree 2026-12-19 (Evidence column) |
@@ -54,8 +54,8 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 | | 17 | ~~Added GitHub Actions CI (`.github/workflows/ci.yml`): build/vet/test-race/lint + `golangci-lint fmt` drift gate~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 18 | ~~Added `CODEOWNERS`, issue templates, PR template~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 19 | ~~Pruned `TODO_LIST.md` to open work only; promoted completed items to CHANGELOG~~ done — verified in-tree 2026-12-19 (Evidence column) |
-| ~~ | 20   | Ran `docs-health` HARVEST on both status reports; routed decisions → TODO_LIST, strategy → ROADMAP                                                                                                                                  |
-| ~~ | 21   | Updated `AGENTS.md` with the new types, Validate(), file layout, VersionRange panic semantics                                                                                                                                       |
+| | 20 | ~~Ran `docs-health` HARVEST on both status reports; routed decisions → TODO_LIST, strategy → ROADMAP~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 21 | ~~Updated `AGENTS.md` with the new types, Validate(), file layout, VersionRange panic semantics~~ done — verified in-tree 2026-12-19 (Evidence column) |
 
 ---
 
@@ -66,8 +66,8 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 | | 1 | ~~Formatter gate               | `golangci-lint fmt` is clean and idempotent NOW~~ done — verified in-tree 2026-12-19 |
 | | 2 | ~~`Validate()`                 | Structural version-range check shipped~~ done — verified in-tree 2026-12-19 |
 | | 3 | ~~Test coverage of `Detection` | Constructors + append helpers + replace-semantics covered~~ done — verified in-tree 2026-12-19 |
-| ~~ | 4    | Ecosystem templates          | CODEOWNERS + 2 issue templates + PR template exist                    |
-| ~~ | 5    | Semver / release policy      | Documented in CHANGELOG header ("first tag will be v0.2.0") + ROADMAP |
+| | 4 | ~~Ecosystem templates          | CODEOWNERS + 2 issue templates + PR template exist~~ done — verified in-tree 2026-12-19 |
+| | 5 | ~~Semver / release policy      | Documented in CHANGELOG header ("first tag will be v0.2.0") + ROADMAP~~ done — verified in-tree 2026-12-19 |
 
 ---
 
@@ -75,7 +75,7 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 
 | #  | Item                                                                   | Why it matters                                                                                                                                                                                          |
 | -- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~ | 1                                                                      | **Annotate the 2026-07-26 self-critique (the source report) — see §d.1**                                                                                                                                |
+| | 1 | ~~**Annotate the 2026-07-26 self-critique (the source report) — see §d.1**~~ done — this file's annotation pass (2026-12-19) |
 | | 2 | ~~**Annotate / regenerate the HTML review report**~~ Won't implement — values-not-config (AGENTS.md) |
 | 3  | Re-run `deduplicate-code` AFTER adding `version.go` + 4 new test files | I ran art-dupl ONCE, early, before writing ~400 LOC of new code. The new code could have introduced clones; I declared "0 clones" without re-verifying against the final tree. Assuming, not verifying. |
 | | 4 | ~~`Version` JSON/YAML struct tags~~ Won't implement — failing constructors outside the chain (AGENTS.md) |
@@ -84,8 +84,8 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 | | 7 | ~~Exclusive version bounds~~ done — chain continued (16-31, 18-02) |
 | | 8 | ~~LSP reconciliation proof~~ Won't implement — names settled via later renames (Mode, VersionRange) |
 | | 9 | ~~`brutal-self-review` skill~~ done — CI green on push (quality-gate + fuzz) |
-| ~~ | 10                                                                     | `naming-review` skill on the new public symbols                                                                                                                                                         |
-| ~~ | 11                                                                     | Verify the CI workflow actually runs green on GitHub                                                                                                                                                    |
+| | 10 | ~~`naming-review` skill on the new public symbols~~ Won't implement — names settled via later renames (Mode, VersionRange) |
+| | 11 | ~~Verify the CI workflow actually runs green on GitHub~~ done — CI green on push (quality-gate + fuzz) |
 
 ---
 

@@ -36,8 +36,8 @@ I ran a full-code-review, fixed three real defects (a naming lie on the public A
 | | 4 | ~~Added 3 contract-locking tests for the surprising `Suggest`→`Description` side-effect~~ done at 6220ac3 |
 | | 5 | ~~Added `depguard` to `_test.go` exclusions so the external test package compiles~~ done at 6220ac3 |
 | | 6 | ~~Synced README + AGENTS.md to the new names; bumped `.golangci.yml` go directive 1.26.4→1.26.5~~ done at 6220ac3 |
-| ~~ | 7    | Table-driven the four append-style detection helpers (was 4 near-duplicate funcs)             |
-| ~~ | 8    | Styled HTML review report written, no placeholders, 6 issues + 5 strengths + before/after     |
+| | 7 | ~~Table-driven the four append-style detection helpers (was 4 near-duplicate funcs)~~ done at 6220ac3 |
+| | 8 | ~~Styled HTML review report written, no placeholders, 6 issues + 5 strengths + before/after~~ done at 6220ac3 |
 
 ---
 
@@ -46,8 +46,8 @@ I ran a full-code-review, fixed three real defects (a naming lie on the public A
 | #  | Item | What's done                    | What's missing                                                                          |
 | -- | ---- | ------------------------------ | --------------------------------------------------------------------------------------- |
 | | 1 | ~~README sync                    | Renamed `VersionRange` in prose + table~~ done at 6220ac3 |
-| ~~ | 2    | AGENTS.md sync                 | Updated Go version + rename note                                                        |
-| ~~ | 3    | LSP diagnostics reconciliation | Claimed the 7 stale `paralleltest`/`testpackage` warnings were "a gopls cache artifact" |
+| | 2 | ~~AGENTS.md sync                 | Updated Go version + rename note~~ done at 6220ac3 |
+| | 3 | ~~LSP diagnostics reconciliation | Claimed the 7 stale `paralleltest`/`testpackage` warnings were "a gopls cache artifact"~~ done at 6220ac3 |
 
 ---
 

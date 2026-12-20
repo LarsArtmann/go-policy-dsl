@@ -29,8 +29,8 @@ The user asked me to "checkout the 2 GitHub PRs." I interpreted that as _examine
 | | 9 | ~~Analyzed checkout v7 breaking change relevance~~ done — verified in-tree 2026-12-19 |
 | | 10 | ~~Verified the two PRs are mutually non-conflicting~~ done — verified in-tree 2026-12-19 |
 | | 11 | ~~Returned working tree to `master` (clean)~~ done — verified in-tree 2026-12-19 |
-| ~~ | 12   | Respected "never merge / never push without explicit ask"         |
-| ~~ | 13   | Avoided banned git verbs (`checkout`, `reset`)                    |
+| | 12 | ~~Respected "never merge / never push without explicit ask"~~ done — verified in-tree 2026-12-19 |
+| | 13 | ~~Avoided banned git verbs (`checkout`, `reset`)~~ done — verified in-tree 2026-12-19 |
 
 ---
 

@@ -43,8 +43,8 @@ decision. The code is better; the discipline was leaky again.
 | | 5 | ~~T1: `FuzzBuilder_PatternsOpaque` pinning "patterns are opaque strings" contract (3.1M execs PASS)~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 6 | ~~T6: `Require` decided **NO** (YAGNI, no consumer need) and documented~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | | 7 | ~~T7: verified blocked-on-external directly (`go.mod` + `rg --include=*.go` = zero imports)~~ done — verified in-tree 2026-12-19 (Evidence column) |
-| ~~ | 8                                                                                                                    | Six docs synced: CHANGELOG, FEATURES, DOMAIN_LANGUAGE, AGENTS, README, ROADMAP, TODO_LIST                                   |
-| ~~ | 9                                                                                                                    | Full gate green at the end: build / vet / `test -race` / `golangci-lint run` / `golangci-lint fmt`                          |
+| | 8 | ~~Six docs synced: CHANGELOG, FEATURES, DOMAIN_LANGUAGE, AGENTS, README, ROADMAP, TODO_LIST~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 9 | ~~Full gate green at the end: build / vet / `test -race` / `golangci-lint run` / `golangci-lint fmt`~~ done — verified in-tree 2026-12-19 (Evidence column) |
 
 ---
 
@@ -54,8 +54,8 @@ decision. The code is better; the discipline was leaky again.
 | -- | ---- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | | 1 | ~~`Mode` semantics pinning | Zero-value `Mode == ""` is asserted ban-active (`TestPolicySpec_ZeroValue`); `AsCompanionOnly()` is tested~~ done — verified in-tree 2026-12-19 |
 | | 2 | ~~`Mode` validation        | Documented "zero = ban-active; consumers treat unknown as ban-active"~~ done — verified in-tree 2026-12-19 |
-| ~~ | 3    | CHANGELOG completeness   | Added BREAKING entries for Mode/CVE/Alternatives + Added for SuggestExplicit/Mode/CVE/fuzz; fixed the stale `Validate() error` line |
-| ~~ | 4    | Doc consistency sweep    | Six living docs updated                                                                                                             |
+| | 3 | ~~CHANGELOG completeness   | Added BREAKING entries for Mode/CVE/Alternatives + Added for SuggestExplicit/Mode/CVE/fuzz; fixed the stale `Validate() error` line~~ done — verified in-tree 2026-12-19 |
+| | 4 | ~~Doc consistency sweep    | Six living docs updated~~ done — verified in-tree 2026-12-19 |
 
 ---
 
@@ -68,8 +68,8 @@ decision. The code is better; the discipline was leaky again.
 | | 3 | ~~Struct tags (`json:"..."` / `yaml:"..."`) on `PolicySpec`/`Mode`/`CVE`/`Replacement`~~ done — reconciliation complete |
 | | 4 | ~~CI fuzz wiring (`-fuzztime` in `.github/workflows/ci.yml`)~~ done — this archive ritual (2026-12-19) |
 | | 5 | ~~Re-read the concurrent session's `InvertedVersionRangeError` test files~~ done — deny-by-default: zero-value is ban-active (documented) |
-| ~~ | 6    | CONTRIBUTING.md / old status reports annotation sweep                                |
-| ~~ | 7    | A `Mode` zero-value-vs-`ModeBan` distinction decision                                |
+| | 6 | ~~CONTRIBUTING.md / old status reports annotation sweep~~ done — this archive ritual (2026-12-19) |
+| | 7 | ~~A `Mode` zero-value-vs-`ModeBan` distinction decision~~ done — deny-by-default: zero-value is ban-active (documented) |
 
 ---
 

@@ -53,8 +53,8 @@ honestly better docs, leaky process, one self-caught regression.
 | | 10 | ~~Annotated the HTML review report: dated notice block after the hero (visible on open, describes the deleted `GoVersionRange`/`*Version` API)~~ done — verified 2026-12-19 |
 | | 11 | ~~Rebuilt `TODO_LIST.md`: removed ghost references (`docs/adr/0006-*`, `2026-07-25_*` files that don't exist), harvested 9 verified-open items, routed 2 decisions to the user~~ done — verified 2026-12-19 |
 | | 12 | ~~Rebuilt `CHANGELOG.md` `[Unreleased]`: merged the two split `### Changed` sections into one coherent narrative, removed the `### Added` entries that referenced the now-deleted `Must*`/`VersionRangeStrings`~~ done — verified 2026-12-19 |
-| ~~ | 13                                                                                                                     | Fixed `ROADMAP.md`: the "Typed Version domain — LANDED" section falsely claimed inversion is "rejected at construction" (panic was removed); fixed the broken `[T9]` cross-reference                          |
-| ~~ | 14                                                                                                                     | Ran the final quality gate (build/vet/test green) and verified internal markdown links resolve                                                                                                                |
+| | 13 | ~~Fixed `ROADMAP.md`: the "Typed Version domain — LANDED" section falsely claimed inversion is "rejected at construction" (panic was removed); fixed the broken `[T9]` cross-reference~~ done — verified 2026-12-19 |
+| | 14 | ~~Ran the final quality gate (build/vet/test green) and verified internal markdown links resolve~~ done — verified 2026-12-19 |
 
 ---
 
@@ -64,8 +64,8 @@ honestly better docs, leaky process, one self-caught regression.
 | -- | ---- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | | 1 | ~~`docs-health` VERIFY pass                    | Read every living doc; checked internal links; confirmed `FEATURES.md` panic-free claim is accurate~~ done — verified 2026-12-19 |
 | | 2 | ~~`FEATURES.md` verification                   | Read it; the headline claims (panic-free, `Validate()` typed return, `Mode` enum) match the code~~ done — verified 2026-12-19 |
-| ~~ | 3    | Annotation freshness vs. the auto-git daemon | All 8 annotations landed                                                                            |
-| ~~ | 4    | `CHANGELOG.md` `[Unreleased]` link reference | Rebuilt the section coherently                                                                      |
+| | 3 | ~~Annotation freshness vs. the auto-git daemon | All 8 annotations landed~~ done — verified 2026-12-19 |
+| | 4 | ~~`CHANGELOG.md` `[Unreleased]` link reference | Rebuilt the section coherently~~ done — verified 2026-12-19 |
 
 ---
 
@@ -76,8 +76,8 @@ honestly better docs, leaky process, one self-caught regression.
 | | 1 | ~~A `docs/adr/` directory~~ Won't implement — static local HTML, no server |
 | | 2 | ~~Rendering/validating the HTML notice I added~~ done — decided: no CHANGELOG entry for doc maintenance (§g.1 precedent; the purge mechanism now owns bounded entries, see the 2026-12-20 report §g.3) |
 | | 3 | ~~CSP-compliance check before inline-styling the HTML~~ done — fmt runs as the final gate in later sessions |
-| ~~ | 4    | A `CHANGELOG` entry for this session's doc-maintenance work |
-| ~~ | 5    | Re-running `golangci-lint fmt` as the _last_ command        |
+| | 4 | ~~A `CHANGELOG` entry for this session's doc-maintenance work~~ done — decided: no CHANGELOG entry for doc maintenance (§g.1 precedent; the purge mechanism now owns bounded entries, see the 2026-12-20 report §g.3) |
+| | 5 | ~~Re-running `golangci-lint fmt` as the _last_ command~~ done — fmt runs as the final gate in later sessions |
 
 ---
 

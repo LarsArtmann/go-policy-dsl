@@ -46,8 +46,8 @@ passed`.
 | | 9 | ~~Created `.golangci.yml` v2 tuned for stdlib SDK~~ done at e54656c |
 | | 10 | ~~Created `.editorconfig` (tabs for Go, LF, UTF-8)~~ done at e54656c |
 | | 11 | ~~Kept auto-fixed `.gitattributes`, `.gitignore`, `CHANGELOG.md`, `CONTRIBUTING.md`~~ done at e54656c |
-| ~~ | 12   | Committed go-policy-dsl                                                           |
-| ~~ | 13   | Ran `go test ./...`, `go vet ./...` — both clean                                  |
+| | 12 | ~~Committed go-policy-dsl~~ done at e54656c |
+| | 13 | ~~Ran `go test ./...`, `go vet ./...` — both clean~~ done at e54656c |
 
 ---
 
@@ -58,8 +58,8 @@ passed`.
 | | 1 | ~~BuildFlow root-cause fix                     | Code written, tested, verified e2e~~ done at 6220ac3 |
 | | 2 | ~~go-structure-linter cleanup on go-policy-dsl | 9 → 2 findings~~ done at 6220ac3 |
 | | 3 | ~~Project docs (AGENTS.md)                     | Real content written~~ Won't implement — ephemeral by design; durable installs decided instead (§e.2) |
-| ~~ | 4    | CHANGELOG.md                                 | Scaffold exists                    |
-| ~~ | 5    | Patched buildflow binary                     | Built at `/tmp/buildflow-patched`  |
+| | 4 | ~~CHANGELOG.md                                 | Scaffold exists~~ done at 6220ac3 |
+| | 5 | ~~Patched buildflow binary                     | Built at `/tmp/buildflow-patched`~~ Won't implement — ephemeral by design; durable installs decided instead (§e.2) |
 
 ---
 
