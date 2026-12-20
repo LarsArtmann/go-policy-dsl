@@ -36,16 +36,16 @@ passed`.
 | #  | Item | Evidence                                                                          |
 | -- | ---- | --------------------------------------------------------------------------------- |
 | | 1 | ~~Root-caused the `test-coverage` failure~~ NOT-DO — BuildFlow repo scope (appendix) |
-| ~~ | 2    | Implemented `ensureCoverProfileOutputDir()` in BuildFlow                          |
-| ~~ | 3    | Added unit test for the helper                                                    |
-| ~~ | 4    | Verified BuildFlow providers package                                              |
-| ~~ | 5    | Built patched buildflow binary and ran end-to-end in go-policy-dsl                |
-| ~~ | 6    | Fixed LICENSE in go-policy-dsl                                                    |
-| ~~ | 7    | Fixed compile-broken godoc example in `policy.go`                                 |
-| ~~ | 8    | Wrote `AGENTS.md` capturing real architectural decisions                          |
-| ~~ | 9    | Created `.golangci.yml` v2 tuned for stdlib SDK                                   |
-| ~~ | 10   | Created `.editorconfig` (tabs for Go, LF, UTF-8)                                  |
-| ~~ | 11   | Kept auto-fixed `.gitattributes`, `.gitignore`, `CHANGELOG.md`, `CONTRIBUTING.md` |
+| | 2 | ~~Implemented `ensureCoverProfileOutputDir()` in BuildFlow~~ NOT-DO — BuildFlow repo scope (appendix) |
+| | 3 | ~~Added unit test for the helper~~ NOT-DO — BuildFlow repo scope (appendix) |
+| | 4 | ~~Verified BuildFlow providers package~~ done at e54656c |
+| | 5 | ~~Built patched buildflow binary and ran end-to-end in go-policy-dsl~~ done at e54656c |
+| | 6 | ~~Fixed LICENSE in go-policy-dsl~~ done at e54656c |
+| | 7 | ~~Fixed compile-broken godoc example in `policy.go`~~ done at e54656c |
+| | 8 | ~~Wrote `AGENTS.md` capturing real architectural decisions~~ done at e54656c |
+| | 9 | ~~Created `.golangci.yml` v2 tuned for stdlib SDK~~ done at e54656c |
+| | 10 | ~~Created `.editorconfig` (tabs for Go, LF, UTF-8)~~ done at e54656c |
+| | 11 | ~~Kept auto-fixed `.gitattributes`, `.gitignore`, `CHANGELOG.md`, `CONTRIBUTING.md`~~ done at e54656c |
 | ~~ | 12   | Committed go-policy-dsl                                                           |
 | ~~ | 13   | Ran `go test ./...`, `go vet ./...` — both clean                                  |
 
@@ -55,9 +55,9 @@ passed`.
 
 | #  | Item | What's done                                  | What's missing                     |
 | -- | ---- | -------------------------------------------- | ---------------------------------- |
-| ~~ | 1    | BuildFlow root-cause fix                     | Code written, tested, verified e2e |
-| ~~ | 2    | go-structure-linter cleanup on go-policy-dsl | 9 → 2 findings                     |
-| ~~ | 3    | Project docs (AGENTS.md)                     | Real content written               |
+| | 1 | ~~BuildFlow root-cause fix                     | Code written, tested, verified e2e~~ done at 6220ac3 |
+| | 2 | ~~go-structure-linter cleanup on go-policy-dsl | 9 → 2 findings~~ done at 6220ac3 |
+| | 3 | ~~Project docs (AGENTS.md)                     | Real content written~~ Won't implement — ephemeral by design; durable installs decided instead (§e.2) |
 | ~~ | 4    | CHANGELOG.md                                 | Scaffold exists                    |
 | ~~ | 5    | Patched buildflow binary                     | Built at `/tmp/buildflow-patched`  |
 

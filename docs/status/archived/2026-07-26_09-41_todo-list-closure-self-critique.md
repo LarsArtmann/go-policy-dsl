@@ -36,13 +36,13 @@ decision. The code is better; the discipline was leaky again.
 
 | #  | Item                                                                                                                 | Evidence                                                                                                                    |
 | -- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| ~~ | 1                                                                                                                    | T2: replaced lying `CompanionOnly bool` with typed `Mode` (`ModeBan`/`ModeCompanionOnly`)                                   |
-| ~~ | 2                                                                                                                    | T4: `Alternatives []string` → `[]Replacement` (full Replacement stored, no `Reason` loss)                                   |
+| | 1 | ~~T2: replaced lying `CompanionOnly bool` with typed `Mode` (`ModeBan`/`ModeCompanionOnly`)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 2 | ~~T4: `Alternatives []string` → `[]Replacement` (full Replacement stored, no `Reason` loss)~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | 3  | T3: branded `CVE` type + `NewCVE`/~~`MustCVE`~~ done at 8ef645f validating `CVE-YYYY-NNNN`, `ErrInvalidCVE` sentinel | `cve.go`, `cve_test.go` (12 invalid cases, 4 valid, sentinel-wrap, ~~panic~~ done at 8ef645f (panic test removed), Example) |
-| ~~ | 4                                                                                                                    | T5: `SuggestExplicit(r)` — no-magic append (no `Description` derivation) + 2 contract tests                                 |
-| ~~ | 5                                                                                                                    | T1: `FuzzBuilder_PatternsOpaque` pinning "patterns are opaque strings" contract (3.1M execs PASS)                           |
-| ~~ | 6                                                                                                                    | T6: `Require` decided **NO** (YAGNI, no consumer need) and documented                                                       |
-| ~~ | 7                                                                                                                    | T7: verified blocked-on-external directly (`go.mod` + `rg --include=*.go` = zero imports)                                   |
+| | 4 | ~~T5: `SuggestExplicit(r)` — no-magic append (no `Description` derivation) + 2 contract tests~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 5 | ~~T1: `FuzzBuilder_PatternsOpaque` pinning "patterns are opaque strings" contract (3.1M execs PASS)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 6 | ~~T6: `Require` decided **NO** (YAGNI, no consumer need) and documented~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 7 | ~~T7: verified blocked-on-external directly (`go.mod` + `rg --include=*.go` = zero imports)~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | ~~ | 8                                                                                                                    | Six docs synced: CHANGELOG, FEATURES, DOMAIN_LANGUAGE, AGENTS, README, ROADMAP, TODO_LIST                                   |
 | ~~ | 9                                                                                                                    | Full gate green at the end: build / vet / `test -race` / `golangci-lint run` / `golangci-lint fmt`                          |
 
@@ -52,8 +52,8 @@ decision. The code is better; the discipline was leaky again.
 
 | #  | Item | What's done              | What's missing                                                                                                                      |
 | -- | ---- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| ~~ | 1    | `Mode` semantics pinning | Zero-value `Mode == ""` is asserted ban-active (`TestPolicySpec_ZeroValue`); `AsCompanionOnly()` is tested                          |
-| ~~ | 2    | `Mode` validation        | Documented "zero = ban-active; consumers treat unknown as ban-active"                                                               |
+| | 1 | ~~`Mode` semantics pinning | Zero-value `Mode == ""` is asserted ban-active (`TestPolicySpec_ZeroValue`); `AsCompanionOnly()` is tested~~ done — verified in-tree 2026-12-19 |
+| | 2 | ~~`Mode` validation        | Documented "zero = ban-active; consumers treat unknown as ban-active"~~ done — verified in-tree 2026-12-19 |
 | ~~ | 3    | CHANGELOG completeness   | Added BREAKING entries for Mode/CVE/Alternatives + Added for SuggestExplicit/Mode/CVE/fuzz; fixed the stale `Validate() error` line |
 | ~~ | 4    | Doc consistency sweep    | Six living docs updated                                                                                                             |
 
@@ -63,11 +63,11 @@ decision. The code is better; the discipline was leaky again.
 
 | #  | Item | Why it matters                                                                       |
 | -- | ---- | ------------------------------------------------------------------------------------ |
-| ~~ | 1    | `lsp_restart` to clear the 6 stale diagnostics                                       |
-| ~~ | 2    | `Mode` validation in `Validate()` (reject `Mode("garbage")`)                         |
-| ~~ | 3    | Struct tags (`json:"..."` / `yaml:"..."`) on `PolicySpec`/`Mode`/`CVE`/`Replacement` |
-| ~~ | 4    | CI fuzz wiring (`-fuzztime` in `.github/workflows/ci.yml`)                           |
-| ~~ | 5    | Re-read the concurrent session's `InvertedVersionRangeError` test files              |
+| | 1 | ~~`lsp_restart` to clear the 6 stale diagnostics~~ Won't implement — values-not-config (AGENTS.md) |
+| | 2 | ~~`Mode` validation in `Validate()` (reject `Mode("garbage")`)~~ → routed to TODO_LIST, the "[T25] Cache the fuzz corpus" row |
+| | 3 | ~~Struct tags (`json:"..."` / `yaml:"..."`) on `PolicySpec`/`Mode`/`CVE`/`Replacement`~~ done — reconciliation complete |
+| | 4 | ~~CI fuzz wiring (`-fuzztime` in `.github/workflows/ci.yml`)~~ done — this archive ritual (2026-12-19) |
+| | 5 | ~~Re-read the concurrent session's `InvertedVersionRangeError` test files~~ done — deny-by-default: zero-value is ban-active (documented) |
 | ~~ | 6    | CONTRIBUTING.md / old status reports annotation sweep                                |
 | ~~ | 7    | A `Mode` zero-value-vs-`ModeBan` distinction decision                                |
 

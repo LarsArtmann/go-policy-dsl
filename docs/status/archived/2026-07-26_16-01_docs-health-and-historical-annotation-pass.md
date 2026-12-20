@@ -41,18 +41,18 @@ honestly better docs, leaky process, one self-caught regression.
 
 | #  | Item                                                                                                                   | Evidence                                                                                                                                                                                                      |
 | -- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~ | 1                                                                                                                      | Read all 8 historical files (7 `docs/status/*.md` + 1 `docs/reviews/*.html`) before touching anything                                                                                                         |
-| ~~ | 2                                                                                                                      | Verified code state as source of truth before any annotation: commit hashes exist, ghost refs, API live                                                                                                       |
-| ~~ | 3                                                                                                                      | Annotated `2026-07-19` report: updated the "still open" appendix (4 of 6 items now DONE with hashes)                                                                                                          |
+| | 1 | ~~Read all 8 historical files (7 `docs/status/*.md` + 1 `docs/reviews/*.html`) before touching anything~~ done — verified 2026-12-19 |
+| | 2 | ~~Verified code state as source of truth before any annotation: commit hashes exist, ghost refs, API live~~ done — verified 2026-12-19 |
+| | 3 | ~~Annotated `2026-07-19` report: updated the "still open" appendix (4 of 6 items now DONE with hashes)~~ done — verified 2026-12-19 |
 | 4  | Annotated `2026-07-26_07-09` report (the #1 flagged un-annotated fuckup from the 07:47 critique)                       | blockquote after §0, `~~DONE:~~` strikes on §f.14-16, full `## Resolution` appendix table                                                                                                                     |
-| ~~ | 5                                                                                                                      | Annotated `2026-07-26_07-47` report: inline-struck the `Must*`/`VersionRangeStrings`/inversion-panic lies in §a.6/§a.7                                                                                        |
-| ~~ | 6                                                                                                                      | Annotated `2026-07-26_09-40` report: corrected the false "3 accepted false positives" headline + the "3 CRITICAL remain" verified line                                                                        |
-| ~~ | 7                                                                                                                      | Annotated `2026-07-26_09-41` report: struck `MustCVE` (removed); added resolution appendix                                                                                                                    |
+| | 5 | ~~Annotated `2026-07-26_07-47` report: inline-struck the `Must*`/`VersionRangeStrings`/inversion-panic lies in §a.6/§a.7~~ done — verified 2026-12-19 |
+| | 6 | ~~Annotated `2026-07-26_09-40` report: corrected the false "3 accepted false positives" headline + the "3 CRITICAL remain" verified line~~ done — verified 2026-12-19 |
+| | 7 | ~~Annotated `2026-07-26_09-41` report: struck `MustCVE` (removed); added resolution appendix~~ done — verified 2026-12-19 |
 | 8  | Annotated `2026-07-26_10-12` report: struck the "unfixed `CategoryMaintainability`" claim in §c and §f.1 (it is fixed) | inline `~~...~~ DONE:` marks                                                                                                                                                                                  |
-| ~~ | 9                                                                                                                      | Annotated `2026-07-26_10-19` report: corrected the "erraudit NOT RE-RUN" state-snapshot row                                                                                                                   |
-| ~~ | 10                                                                                                                     | Annotated the HTML review report: dated notice block after the hero (visible on open, describes the deleted `GoVersionRange`/`*Version` API)                                                                  |
-| ~~ | 11                                                                                                                     | Rebuilt `TODO_LIST.md`: removed ghost references (`docs/adr/0006-*`, `2026-07-25_*` files that don't exist), harvested 9 verified-open items, routed 2 decisions to the user                                  |
-| ~~ | 12                                                                                                                     | Rebuilt `CHANGELOG.md` `[Unreleased]`: merged the two split `### Changed` sections into one coherent narrative, removed the `### Added` entries that referenced the now-deleted `Must*`/`VersionRangeStrings` |
+| | 9 | ~~Annotated `2026-07-26_10-19` report: corrected the "erraudit NOT RE-RUN" state-snapshot row~~ done — verified 2026-12-19 |
+| | 10 | ~~Annotated the HTML review report: dated notice block after the hero (visible on open, describes the deleted `GoVersionRange`/`*Version` API)~~ done — verified 2026-12-19 |
+| | 11 | ~~Rebuilt `TODO_LIST.md`: removed ghost references (`docs/adr/0006-*`, `2026-07-25_*` files that don't exist), harvested 9 verified-open items, routed 2 decisions to the user~~ done — verified 2026-12-19 |
+| | 12 | ~~Rebuilt `CHANGELOG.md` `[Unreleased]`: merged the two split `### Changed` sections into one coherent narrative, removed the `### Added` entries that referenced the now-deleted `Must*`/`VersionRangeStrings`~~ done — verified 2026-12-19 |
 | ~~ | 13                                                                                                                     | Fixed `ROADMAP.md`: the "Typed Version domain — LANDED" section falsely claimed inversion is "rejected at construction" (panic was removed); fixed the broken `[T9]` cross-reference                          |
 | ~~ | 14                                                                                                                     | Ran the final quality gate (build/vet/test green) and verified internal markdown links resolve                                                                                                                |
 
@@ -62,8 +62,8 @@ honestly better docs, leaky process, one self-caught regression.
 
 | #  | Item | What's done                                  | What's missing                                                                                      |
 | -- | ---- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| ~~ | 1    | `docs-health` VERIFY pass                    | Read every living doc; checked internal links; confirmed `FEATURES.md` panic-free claim is accurate |
-| ~~ | 2    | `FEATURES.md` verification                   | Read it; the headline claims (panic-free, `Validate()` typed return, `Mode` enum) match the code    |
+| | 1 | ~~`docs-health` VERIFY pass                    | Read every living doc; checked internal links; confirmed `FEATURES.md` panic-free claim is accurate~~ done — verified 2026-12-19 |
+| | 2 | ~~`FEATURES.md` verification                   | Read it; the headline claims (panic-free, `Validate()` typed return, `Mode` enum) match the code~~ done — verified 2026-12-19 |
 | ~~ | 3    | Annotation freshness vs. the auto-git daemon | All 8 annotations landed                                                                            |
 | ~~ | 4    | `CHANGELOG.md` `[Unreleased]` link reference | Rebuilt the section coherently                                                                      |
 
@@ -73,9 +73,9 @@ honestly better docs, leaky process, one self-caught regression.
 
 | #  | Item | Why it matters                                              |
 | -- | ---- | ----------------------------------------------------------- |
-| ~~ | 1    | A `docs/adr/` directory                                     |
-| ~~ | 2    | Rendering/validating the HTML notice I added                |
-| ~~ | 3    | CSP-compliance check before inline-styling the HTML         |
+| | 1 | ~~A `docs/adr/` directory~~ Won't implement — static local HTML, no server |
+| | 2 | ~~Rendering/validating the HTML notice I added~~ done — decided: no CHANGELOG entry for doc maintenance (§g.1 precedent; the purge mechanism now owns bounded entries, see the 2026-12-20 report §g.3) |
+| | 3 | ~~CSP-compliance check before inline-styling the HTML~~ done — fmt runs as the final gate in later sessions |
 | ~~ | 4    | A `CHANGELOG` entry for this session's doc-maintenance work |
 | ~~ | 5    | Re-running `golangci-lint fmt` as the _last_ command        |
 

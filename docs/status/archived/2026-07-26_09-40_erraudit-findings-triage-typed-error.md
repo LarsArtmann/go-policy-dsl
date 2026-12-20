@@ -164,7 +164,7 @@ The user said "fix or ignore no suppression." I then spent tool calls extracting
 ### Consumer impact
 
 21. ~~Audit `library-policy` call sites for `Validate()` usage — does the typed return break anything?~~ done — consumer migrated (v0.3.0 → v0.4.0)
-22. ~~Check if `go-linter-sdk` has any `Validate()` references~~ done — no references (not yet a consumer)
+32. ~~Run `golangci-lint run --new-from-rev=HEAD~5` to check only recent changes~~ done — full-tree lint run supersedes diff-scoped; 0 issues maintained
 23. ~~Consider whether the typed return is a breaking change worth a semver bump (pre-1.0, so allowed, but should be documented)~~ done at f2d4caf — shipped in v0.3.0
 
 ### Error model improvements

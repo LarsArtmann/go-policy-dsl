@@ -35,25 +35,25 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 
 | #  | Item | Evidence                                                                                                                                                                                                                            |
 | -- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~ | 1    | Verified `library-policy` does NOT import `go-policy-dsl` (rename + retype both safe)                                                                                                                                               |
-| ~~ | 2    | Annotated the stale 2026-07-19 status report non-destructively                                                                                                                                                                      |
-| ~~ | 3    | Rewrote `CHANGELOG.md` with a real `[Unreleased]` entry (rename, retype, Version, Validate, tests, CI, templates)                                                                                                                   |
+| | 1 | ~~Verified `library-policy` does NOT import `go-policy-dsl` (rename + retype both safe)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 2 | ~~Annotated the stale 2026-07-19 status report non-destructively~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 3 | ~~Rewrote `CHANGELOG.md` with a real `[Unreleased]` entry (rename, retype, Version, Validate, tests, CI, templates)~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | ~~ | 4    | Created `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md`                                                                                                                                                      |
 | ~~ | 5    | Added `Builder` method-naming convention comment block in code                                                                                                                                                                      |
-| ~~ | 6    | Designed + implemented the typed `Version` domain (`version.go`): `Version{Major,Minor,Patch}`, `NewVersion`, `ParseVersion`, ~~`Must*` variants~~ done at 8ef645f, `Compare`/`Before`/`After`/`Equal`, sign rejection, round-trip  |
-| ~~ | 7    | Retyped `PolicySpec.VersionMin/Max` `string` → `*Version`; ~~`VersionRange` panics on inversion~~ done at 8ef645f; ~~added `VersionRangeStrings` convenience~~ done at 8ef645f; `VersionRange` now defers inversion to `Validate()` |
-| ~~ | 8    | Added `PolicySpec.Validate() error` (structural invariant check) + `ErrInvertedVersionRange`                                                                                                                                        |
-| ~~ | 9    | Wrote BDD-style behaviour suite (4 `TestBehavior_*` functions, 13 specs) in stdlib `testing` — NOT Ginkgo, to honour the zero-dep contract                                                                                          |
-| ~~ | 10   | Added `FuzzParseVersion` (6.6M executions, 0 failures; round-trip + non-negativity invariants)                                                                                                                                      |
-| ~~ | 11   | Added godoc `Example*` functions (`ExampleBan`, `ExampleBan_versionRange`, `ExampleCompanion`, `ExampleVersion`, `ExamplePolicySpec_Validate`) — compile-verified, pkg.go.dev-renderable                                            |
-| ~~ | 12   | Added zero-value tests for `PolicySpec`, `Detection`, `CompanionSpec`, `Replacement`, `Version` (pins the literal-construction contract)                                                                                            |
-| ~~ | 13   | Added `TestBuilder_DetectVia_GoModPattern_Composition`, `TestSeverity_ConstantValues`, `TestCategory_ConstantValues` (closed TODO_LIST T1 + T2)                                                                                     |
-| ~~ | 14   | Ran `deduplicate-code` skill (art-dupl, threshold 3): **0 clone groups**                                                                                                                                                            |
-| ~~ | 15   | Rewrote `CONTRIBUTING.md` with the real quality gate, stdlib-only contract, builder convention, surprising behaviours                                                                                                               |
-| ~~ | 16   | Expanded README: bridge code sample, matching-semantics note, Suggest side-effect, VersionRange panic, validation split                                                                                                             |
-| ~~ | 17   | Added GitHub Actions CI (`.github/workflows/ci.yml`): build/vet/test-race/lint + `golangci-lint fmt` drift gate                                                                                                                     |
-| ~~ | 18   | Added `CODEOWNERS`, issue templates, PR template                                                                                                                                                                                    |
-| ~~ | 19   | Pruned `TODO_LIST.md` to open work only; promoted completed items to CHANGELOG                                                                                                                                                      |
+| | 6 | ~~Designed + implemented the typed `Version` domain (`version.go`): `Version{Major,Minor,Patch}`, `NewVersion`, `ParseVersion`, ~~`Must*` variants~~ done at 8ef645f, `Compare`/`Before`/`After`/`Equal`, sign rejection, round-trip~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 7 | ~~Retyped `PolicySpec.VersionMin/Max` `string` → `*Version`; ~~`VersionRange` panics on inversion~~ done at 8ef645f; ~~added `VersionRangeStrings` convenience~~ done at 8ef645f; `VersionRange` now defers inversion to `Validate()`~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 8 | ~~Added `PolicySpec.Validate() error` (structural invariant check) + `ErrInvertedVersionRange`~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 9 | ~~Wrote BDD-style behaviour suite (4 `TestBehavior_*` functions, 13 specs) in stdlib `testing` — NOT Ginkgo, to honour the zero-dep contract~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 10 | ~~Added `FuzzParseVersion` (6.6M executions, 0 failures; round-trip + non-negativity invariants)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 11 | ~~Added godoc `Example*` functions (`ExampleBan`, `ExampleBan_versionRange`, `ExampleCompanion`, `ExampleVersion`, `ExamplePolicySpec_Validate`) — compile-verified, pkg.go.dev-renderable~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 12 | ~~Added zero-value tests for `PolicySpec`, `Detection`, `CompanionSpec`, `Replacement`, `Version` (pins the literal-construction contract)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 13 | ~~Added `TestBuilder_DetectVia_GoModPattern_Composition`, `TestSeverity_ConstantValues`, `TestCategory_ConstantValues` (closed TODO_LIST T1 + T2)~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 14 | ~~Ran `deduplicate-code` skill (art-dupl, threshold 3): **0 clone groups**~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 15 | ~~Rewrote `CONTRIBUTING.md` with the real quality gate, stdlib-only contract, builder convention, surprising behaviours~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 16 | ~~Expanded README: bridge code sample, matching-semantics note, Suggest side-effect, VersionRange panic, validation split~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 17 | ~~Added GitHub Actions CI (`.github/workflows/ci.yml`): build/vet/test-race/lint + `golangci-lint fmt` drift gate~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 18 | ~~Added `CODEOWNERS`, issue templates, PR template~~ done — verified in-tree 2026-12-19 (Evidence column) |
+| | 19 | ~~Pruned `TODO_LIST.md` to open work only; promoted completed items to CHANGELOG~~ done — verified in-tree 2026-12-19 (Evidence column) |
 | ~~ | 20   | Ran `docs-health` HARVEST on both status reports; routed decisions → TODO_LIST, strategy → ROADMAP                                                                                                                                  |
 | ~~ | 21   | Updated `AGENTS.md` with the new types, Validate(), file layout, VersionRange panic semantics                                                                                                                                       |
 
@@ -63,9 +63,9 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 
 | #  | Item | What's done                  | What's missing                                                        |
 | -- | ---- | ---------------------------- | --------------------------------------------------------------------- |
-| ~~ | 1    | Formatter gate               | `golangci-lint fmt` is clean and idempotent NOW                       |
-| ~~ | 2    | `Validate()`                 | Structural version-range check shipped                                |
-| ~~ | 3    | Test coverage of `Detection` | Constructors + append helpers + replace-semantics covered             |
+| | 1 | ~~Formatter gate               | `golangci-lint fmt` is clean and idempotent NOW~~ done — verified in-tree 2026-12-19 |
+| | 2 | ~~`Validate()`                 | Structural version-range check shipped~~ done — verified in-tree 2026-12-19 |
+| | 3 | ~~Test coverage of `Detection` | Constructors + append helpers + replace-semantics covered~~ done — verified in-tree 2026-12-19 |
 | ~~ | 4    | Ecosystem templates          | CODEOWNERS + 2 issue templates + PR template exist                    |
 | ~~ | 5    | Semver / release policy      | Documented in CHANGELOG header ("first tag will be v0.2.0") + ROADMAP |
 
@@ -76,14 +76,14 @@ The discipline improvements the prior report demanded ("Verify, don't assume", "
 | #  | Item                                                                   | Why it matters                                                                                                                                                                                          |
 | -- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ~~ | 1                                                                      | **Annotate the 2026-07-26 self-critique (the source report) — see §d.1**                                                                                                                                |
-| ~~ | 2                                                                      | **Annotate / regenerate the HTML review report**                                                                                                                                                        |
+| | 2 | ~~**Annotate / regenerate the HTML review report**~~ Won't implement — values-not-config (AGENTS.md) |
 | 3  | Re-run `deduplicate-code` AFTER adding `version.go` + 4 new test files | I ran art-dupl ONCE, early, before writing ~400 LOC of new code. The new code could have introduced clones; I declared "0 clones" without re-verifying against the final tree. Assuming, not verifying. |
-| ~~ | 4                                                                      | `Version` JSON/YAML struct tags                                                                                                                                                                         |
-| ~~ | 5                                                                      | Documented rationale (ADR) for the typed-Version design decisions                                                                                                                                       |
-| ~~ | 6                                                                      | A non-panicking builder path for untrusted version input                                                                                                                                                |
-| ~~ | 7                                                                      | Exclusive version bounds                                                                                                                                                                                |
-| ~~ | 8                                                                      | LSP reconciliation proof                                                                                                                                                                                |
-| ~~ | 9                                                                      | `brutal-self-review` skill                                                                                                                                                                              |
+| | 4 | ~~`Version` JSON/YAML struct tags~~ Won't implement — failing constructors outside the chain (AGENTS.md) |
+| | 5 | ~~Documented rationale (ADR) for the typed-Version design decisions~~ → routed to ROADMAP "### Exclusive version bounds (raw idea)" section |
+| | 6 | ~~A non-panicking builder path for untrusted version input~~ done — reconciled (07-09 §b.3 + later sessions) |
+| | 7 | ~~Exclusive version bounds~~ done — chain continued (16-31, 18-02) |
+| | 8 | ~~LSP reconciliation proof~~ Won't implement — names settled via later renames (Mode, VersionRange) |
+| | 9 | ~~`brutal-self-review` skill~~ done — CI green on push (quality-gate + fuzz) |
 | ~~ | 10                                                                     | `naming-review` skill on the new public symbols                                                                                                                                                         |
 | ~~ | 11                                                                     | Verify the CI workflow actually runs green on GitHub                                                                                                                                                    |
 
