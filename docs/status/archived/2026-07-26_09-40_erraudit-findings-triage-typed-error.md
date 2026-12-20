@@ -230,6 +230,7 @@ You said "no suppression" for the source code. But for CI gating, `erraudit ./..
 ## Session Metrics
 
 <!-- check-rows:ledger -->
+
 | Metric                            | Before | After |
 | --------------------------------- | ------ | ----- |
 | erraudit CRITICAL (panic)         | 2      | 3\*   |
@@ -246,6 +247,7 @@ You said "no suppression" for the source code. But for CI gating, `erraudit ./..
 ## Files Changed This Session
 
 <!-- check-rows:ledger -->
+
 | File             | Change                                                                   |
 | ---------------- | ------------------------------------------------------------------------ |
 | `policy.go`      | Added `InvertedVersionRangeError` type; changed `Validate()` return type |
@@ -274,9 +276,10 @@ now reports **0 violations** — legitimately, not by suppression.
 ### What was superseded
 
 ~~- §g.3 ("should the 3 Must-panic findings be suppressed in CI?") — moot; the~~ done — moot: findings eliminated (8ef645f)
-  findings no longer exist.
+findings no longer exist.
 ~~- §f.42 ("should `MustCVE`/`MustNewVersion`/`MustParseVersion` share a common~~ done — moot: all three deleted (panic-free contract)
-  `must` helper?") — moot; all three were deleted.
+`must` helper?") — moot; all three were deleted.
+
 - The "Session Metrics" table above is accurate **for this session's state**
   (erraudit did report 3 at the time), but those 3 were later eliminated, not
   left as accepted noise.
@@ -284,7 +287,7 @@ now reports **0 violations** — legitimately, not by suppression.
 ### Still open (tracked in `TODO_LIST.md`)
 
 ~~- §f.5 — add `InvertedVersionRangeError` to the AGENTS.md file-layout list (done~~ done — AGENTS.md file-layout list carries it
-  in a later session).
+in a later session).
 ~~- §g.1 — whether `InvertedVersionRangeError` should also implement~~ → routed to TODO_LIST, the "[T27] Test-depth batch" row
-  `Unwrap() error` (belt-and-suspenders with `Is()`); still undecided.
+`Unwrap() error` (belt-and-suspenders with `Is()`); still undecided.
 ~~- §f.50 — a dedicated ADR for the error model; `docs/adr/` does not yet exist.~~ → routed to TODO_LIST, the "[T26] Annotate + archive the 2026-07-26 status-report batch" row

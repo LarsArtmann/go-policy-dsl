@@ -27,6 +27,7 @@ This resolved the **context** linter finding (semantic context loss: the `raw` v
 ### Findings Reviewed and Rejected (with reasoning)
 
 <!-- check-rows:ledger -->
+
 | Linter          | Count | Verdict       | Why                                                                                                                                                                                                                                                                                                                                                   |
 | --------------- | ----- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **phantom**     | 17    | Reject        | Demands branded types (`Library`, `Reason`, `Major`/`Minor`/`Patch`, `CVEID`, `Original`) that would gut DSL ergonomics (`Ban("gorm")` → `Ban(Library("gorm"))`) for zero safety gain. The library brands types _only_ where validation adds value (`CVE`, `Version`, `Severity`/`Category` enums) — a documented architecture decision in AGENTS.md. |
@@ -173,6 +174,7 @@ Ordered by impact × ease (Pareto), grouped.
 ---
 
 ## State Snapshot
+
 <!-- check-rows:ledger -->
 
 | Check                      | Result                                                                                                                                                        |

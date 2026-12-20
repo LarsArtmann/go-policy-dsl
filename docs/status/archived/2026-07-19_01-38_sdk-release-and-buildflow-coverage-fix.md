@@ -33,33 +33,33 @@ passed`.
 
 ## a) FULLY DONE ✅
 
-| #  | Item                                                                              | Evidence                                                                                                                                                                                                 |
-| -- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-~~| 1  | Root-caused the `test-coverage` failure                                           | Reproduced cleanly: `go test -coverprofile=reports/coverage.out` → "open … no such file or directory". Source: `BuildFlow/tools/providers/test_runner.go:171` writes to `reports/` but never creates it. |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 2  | Implemented `ensureCoverProfileOutputDir()` in BuildFlow                          | Handles `-coverprofile=PATH`, `-coverprofile PATH`, `--coverprofile=PATH`, nested dirs, no-op when no flag. Code at `tools/providers/test_runner.go:145`.                                                |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 3  | Added unit test for the helper                                                    | `TestEnsureCoverProfileOutputDir`, 7 subtests, all pass. File: `tools/providers/test_runner_test.go`.                                                                                                    |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 4  | Verified BuildFlow providers package                                              | `go test ./tools/providers/` PASS, gofmt clean, go vet clean.                                                                                                                                            |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 5  | Built patched buildflow binary and ran end-to-end in go-policy-dsl                | Full buildflow: `✓ 27/28 passed` (1 skip = gitleaks config). `reports/coverage.out` generated (1548 bytes).                                                                                              |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 6  | Fixed LICENSE in go-policy-dsl                                                    | Proprietary → MIT (matches README claim + 4 sibling SDK libs).                                                                                                                                           |~~ done at e54656c
-~~| 7  | Fixed compile-broken godoc example in `policy.go`                                 | `policydsl.Replacement(...)` (a type, not callable) → `policydsl.NewReplacement(library, reason)`.                                                                                                       |~~ done at e54656c
-~~| 8  | Wrote `AGENTS.md` capturing real architectural decisions                          | Root-package rationale, stdlib-only string-typed Severity, surprising builder behaviors (Suggest side-effect, Ban defaults, AsCompanionOnly).                                                            |~~ done at e54656c
-~~| 9  | Created `.golangci.yml` v2 tuned for stdlib SDK                                   | 50+ linters, exhaustruct exclusions for DSL value types, test relaxations. `golangci-lint run ./...` → **0 issues**.                                                                                     |~~ done at e54656c
-~~| 10 | Created `.editorconfig` (tabs for Go, LF, UTF-8)                                  | Verified.                                                                                                                                                                                                |~~ done at e54656c
-~~| 11 | Kept auto-fixed `.gitattributes`, `.gitignore`, `CHANGELOG.md`, `CONTRIBUTING.md` | Reviewed each; `.gitignore` is buildflow-managed and correct (gitignores `reports/`, `*.out`, etc.).                                                                                                     |~~ done at e54656c
-~~| 12 | Committed go-policy-dsl                                                           | `e54656c` — 10 files, +356/-42. Pre-commit hooks passed (no `--no-verify` needed).                                                                                                                       |~~ done at e54656c
-~~| 13 | Ran `go test ./...`, `go vet ./...` — both clean                                  | Final state green.                                                                                                                                                                                       |~~ done at e54656c
+| #  | Item | Evidence                                                                          |
+| -- | ---- | --------------------------------------------------------------------------------- |
+| ~~ | 1    | Root-caused the `test-coverage` failure                                           |
+| ~~ | 2    | Implemented `ensureCoverProfileOutputDir()` in BuildFlow                          |
+| ~~ | 3    | Added unit test for the helper                                                    |
+| ~~ | 4    | Verified BuildFlow providers package                                              |
+| ~~ | 5    | Built patched buildflow binary and ran end-to-end in go-policy-dsl                |
+| ~~ | 6    | Fixed LICENSE in go-policy-dsl                                                    |
+| ~~ | 7    | Fixed compile-broken godoc example in `policy.go`                                 |
+| ~~ | 8    | Wrote `AGENTS.md` capturing real architectural decisions                          |
+| ~~ | 9    | Created `.golangci.yml` v2 tuned for stdlib SDK                                   |
+| ~~ | 10   | Created `.editorconfig` (tabs for Go, LF, UTF-8)                                  |
+| ~~ | 11   | Kept auto-fixed `.gitattributes`, `.gitignore`, `CHANGELOG.md`, `CONTRIBUTING.md` |
+| ~~ | 12   | Committed go-policy-dsl                                                           |
+| ~~ | 13   | Ran `go test ./...`, `go vet ./...` — both clean                                  |
 
 ---
 
 ## b) PARTIALLY DONE ⚠️
 
-| # | Item                                         | What's done                        | What's missing                                                                                                                                                                                            |
-| - | -------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-~~| 1 | BuildFlow root-cause fix                     | Code written, tested, verified e2e | **Not committed in BuildFlow repo.** Also never rebuilt into a real installable binary (nix build failed on a private-repo fetch that's unrelated to my change).                                          |~~ NOT-DO — BuildFlow repo scope (appendix)
-~~| 2 | go-structure-linter cleanup on go-policy-dsl | 9 → 2 findings                     | The 2 remaining (`root-package-files`, `internal-directory`) are intentional/documented but produce visible WARNING/ERROR output every run — no suppression mechanism exists in the linter config schema. |~~ Won't implement — remaining findings are documented accepted false-positives (AGENTS.md)
-~~| 3 | Project docs (AGENTS.md)                     | Real content written               | No `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md` — global AGENTS.md says these belong to specific files, not AGENTS.md. I skipped them.                                          |~~ done at 6220ac3
-~~| 4 | CHANGELOG.md                                 | Scaffold exists                    | Contains the auto-generated "Initial project structure" boilerplate only — no real entry for the LICENSE/doc fix shipped in `e54656c`.                                                                    |~~ done at 6220ac3
-~~| 5 | Patched buildflow binary                     | Built at `/tmp/buildflow-patched`  | **Ephemeral.** Lost on reboot. System-installed `/run/current-system/sw/bin/buildflow` is still the buggy version.                                                                                        |~~ Won't implement — ephemeral by design; durable installs decided instead (§e.2)
+| #  | Item | What's done                                  | What's missing                     |
+| -- | ---- | -------------------------------------------- | ---------------------------------- |
+| ~~ | 1    | BuildFlow root-cause fix                     | Code written, tested, verified e2e |
+| ~~ | 2    | go-structure-linter cleanup on go-policy-dsl | 9 → 2 findings                     |
+| ~~ | 3    | Project docs (AGENTS.md)                     | Real content written               |
+| ~~ | 4    | CHANGELOG.md                                 | Scaffold exists                    |
+| ~~ | 5    | Patched buildflow binary                     | Built at `/tmp/buildflow-patched`  |
 
 ---
 
@@ -259,13 +259,13 @@ version. Read `VersionRange` wherever this report says `GoVersionRange`.
 
 Verified items resolved since this report:
 
-| Item (this report) | Claim                                                                                                                                           | Status                                                          |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-~~| §e.7               | "Test coverage thin; Suggest/WithCVEs/GoVersionRange/WithAlternatives/ExcludeIfContains/CompanionWithSeverity/GoModPattern have no direct test" | DONE: `413b9f0` — all now have direct tests in `policy_test.go` |~~ done at 413b9f0
-~~| §f.7               | Suggest side-effect tests                                                                                                                       | DONE: `413b9f0`                                                 |~~ done at 413b9f0
-~~| §f.8               | WithCVEs/WithAlternatives/GoVersionRange/ExcludeIfContains tests                                                                                | DONE: `413b9f0`                                                 |~~ done at 413b9f0
-~~| §f.9               | CompanionWithSeverity override test                                                                                                             | DONE: `413b9f0`                                                 |~~ done at 413b9f0
-~~| §f.10              | GoModPattern constructor test                                                                                                                   | DONE: `413b9f0`                                                 |~~ done at 413b9f0
+| Item (this report) | Claim | Status                                                                                                                                          |
+| ------------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~                 | §e.7  | "Test coverage thin; Suggest/WithCVEs/GoVersionRange/WithAlternatives/ExcludeIfContains/CompanionWithSeverity/GoModPattern have no direct test" |
+| ~~                 | §f.7  | Suggest side-effect tests                                                                                                                       |
+| ~~                 | §f.8  | WithCVEs/WithAlternatives/GoVersionRange/ExcludeIfContains tests                                                                                |
+| ~~                 | §f.9  | CompanionWithSeverity override test                                                                                                             |
+| ~~                 | §f.10 | GoModPattern constructor test                                                                                                                   |
 
 Items resolved after the 2026-07-26 annotation (closed in later sessions):
 

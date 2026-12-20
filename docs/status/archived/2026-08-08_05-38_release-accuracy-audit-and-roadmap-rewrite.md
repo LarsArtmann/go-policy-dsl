@@ -187,6 +187,7 @@ Both releases were backfilled in a prior session by diffing from the initial com
 ## Summary
 
 <!-- check-rows:ledger -->
+
 | Area                            | State                                                           |
 | ------------------------------- | --------------------------------------------------------------- |
 | ROADMAP.md                      | Fully done — forward-looking only, committed                    |

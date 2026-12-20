@@ -201,6 +201,7 @@ Line 70 said `VersionRange(min, max *Version) panics on an inverted range (min >
 ## Summary
 
 <!-- check-rows:ledger -->
+
 | Area                  | State                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | Historical docs audit | Clean — no secrets, private repo refs acceptable             |

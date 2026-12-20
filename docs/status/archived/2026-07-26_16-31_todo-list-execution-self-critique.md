@@ -259,6 +259,7 @@ T7 is blocked-on-external: `library-policy` does not yet import this module. Eve
 ## Summary
 
 <!-- check-rows:ledger -->
+
 | Dimension              | Status                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | TODO items T8–T16      | **9/9 done**, all verified green                                                                       |

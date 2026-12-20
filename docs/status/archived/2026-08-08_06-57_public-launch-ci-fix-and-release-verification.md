@@ -15,6 +15,7 @@ Continuation session. Task: go through everything with a critical eye, fix the o
 Prior session had already corrected all three releases. Verified each by pulling the full body via `gh release view` and confirming accuracy against actual `git diff <prev_tag>..<tag>` output. No changes needed.
 
 <!-- check-rows:ledger -->
+
 | Release | Title                                                | Body                                  | Status  |
 | ------- | ---------------------------------------------------- | ------------------------------------- | ------- |
 | v0.1.0  | initial release: fluent policy DSL with typed domain | 3,100 chars, pure "Added"             | Correct |
@@ -214,6 +215,7 @@ The auto-git daemon committed CHANGELOG changes with a completely empty message.
 ## Summary
 
 <!-- check-rows:ledger -->
+
 | Area                    | State                                            |
 | ----------------------- | ------------------------------------------------ |
 | GitHub releases (all 3) | Fully done — verified accurate                   |

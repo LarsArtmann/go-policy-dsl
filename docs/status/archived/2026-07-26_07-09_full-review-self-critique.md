@@ -28,40 +28,40 @@ I ran a full-code-review, fixed three real defects (a naming lie on the public A
 
 ## a) FULLY DONE ✅
 
-| # | Item                                                                                          | Evidence                                                                    |
-| - | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-~~| 1 | Renamed lying public API `GoVersionRange`→`VersionRange`, `GoVersionMin/Max`→`VersionMin/Max` | `policy.go:117-122`, `builder.go:114-120`                                   |~~ done at 6220ac3
-~~| 2 | Removed phantom `Require` builder from package + type docs                                    | `policy.go:3,103`                                                           |~~ done at 6220ac3
-~~| 3 | Rewrote `policy_test.go` as external `policydsl_test` package with `t.Parallel()` everywhere  | `policy_test.go` (15 tests, race-clean)                                     |~~ done at 6220ac3
-~~| 4 | Added 3 contract-locking tests for the surprising `Suggest`→`Description` side-effect         | `policy_test.go`                                                            |~~ done at 6220ac3
-~~| 5 | Added `depguard` to `_test.go` exclusions so the external test package compiles               | `.golangci.yml:191-199`                                                     |~~ done at 6220ac3
-~~| 6 | Synced README + AGENTS.md to the new names; bumped `.golangci.yml` go directive 1.26.4→1.26.5 | README, AGENTS.md, `.golangci.yml:4`                                        |~~ done at 6220ac3
-~~| 7 | Table-driven the four append-style detection helpers (was 4 near-duplicate funcs)             | `TestBuilder_AppendDetectionHelpers`                                        |~~ done at 6220ac3
-~~| 8 | Styled HTML review report written, no placeholders, 6 issues + 5 strengths + before/after     | `docs/reviews/2026-07-26_06-46_full-code-review.html` (committed `87a7f02`) |~~ done at 6220ac3
+| #  | Item | Evidence                                                                                      |
+| -- | ---- | --------------------------------------------------------------------------------------------- |
+| ~~ | 1    | Renamed lying public API `GoVersionRange`→`VersionRange`, `GoVersionMin/Max`→`VersionMin/Max` |
+| ~~ | 2    | Removed phantom `Require` builder from package + type docs                                    |
+| ~~ | 3    | Rewrote `policy_test.go` as external `policydsl_test` package with `t.Parallel()` everywhere  |
+| ~~ | 4    | Added 3 contract-locking tests for the surprising `Suggest`→`Description` side-effect         |
+| ~~ | 5    | Added `depguard` to `_test.go` exclusions so the external test package compiles               |
+| ~~ | 6    | Synced README + AGENTS.md to the new names; bumped `.golangci.yml` go directive 1.26.4→1.26.5 |
+| ~~ | 7    | Table-driven the four append-style detection helpers (was 4 near-duplicate funcs)             |
+| ~~ | 8    | Styled HTML review report written, no placeholders, 6 issues + 5 strengths + before/after     |
 
 ---
 
 ## b) PARTIALLY DONE ⚠️
 
-| # | Item                           | What's done                                                                             | What's missing                                                                                                                                    |
-| - | ------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-~~| 1 | README sync                    | Renamed `VersionRange` in prose + table                                                 | A formatter normalised a trailing space in the table after the commit; `README.md` shows as modified and **I never recommitted**. Sloppy hygiene. |~~ done at 6220ac3
-~~| 2 | AGENTS.md sync                 | Updated Go version + rename note                                                        | Left the 2026-07-19 status report (which I _also_ read this session) untouched — see (d).                                                         |~~ done at 6220ac3
-~~| 3 | LSP diagnostics reconciliation | Claimed the 7 stale `paralleltest`/`testpackage` warnings were "a gopls cache artifact" | **Never proved it.** I dismissed live diagnostics without running `lsp_restart` or reopening. That is assuming, not verifying.                    |~~ done — reconciled same session (07-09 §c.5)
+| #  | Item | What's done                    | What's missing                                                                          |
+| -- | ---- | ------------------------------ | --------------------------------------------------------------------------------------- |
+| ~~ | 1    | README sync                    | Renamed `VersionRange` in prose + table                                                 |
+| ~~ | 2    | AGENTS.md sync                 | Updated Go version + rename note                                                        |
+| ~~ | 3    | LSP diagnostics reconciliation | Claimed the 7 stale `paralleltest`/`testpackage` warnings were "a gopls cache artifact" |
 
 ---
 
 ## c) NOT STARTED ❌
 
-| # | Item                                                                   | Why it matters                                                                                                                                                  |
-| - | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-~~| 1 | `CHANGELOG.md` entry for the rename + doc fixes                        | A pre-release public API symbol changed shape. "Deferred to docs-health" is a cop-out — the change _is_ the changelog's job.                                    |~~ done at 6220ac3
-~~| 2 | Annotate the now-lying `docs/status/2026-07-19_*.md`                   | That report says "0 issues" and references `GoVersionRange` (3 hits). My rename made it lie. The `update-old-docs` skill exists exactly for this; I skipped it. |~~ done — file fully struck + archived 2026-12-19
-~~| 3 | `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md` | Global AGENTS.md is explicit these four files exist for a reason. I did a "full review" and left the doc set half-built.                                        |~~ done at 6220ac3
-~~| 4 | BDD tests (Ginkgo) for the fluent chain                                | Architect checklist line 27 literally asks "BDD Tests?" — I ignored it. For a user-facing DSL, behaviour tests earn their keep.                                 |~~ done at 1093c03
-~~| 5 | `deduplicate-code` / `docs-health` delegation                          | The `full-code-review` skill told me to consider both. I hand-waved "no dupes worth a skill" without running it.                                                |~~ done — deduplicate ran (0 clones, 07-47 §a.14); docs-health ran (16-01 + 2026-12-19)
-~~| 6 | Sketching a typed `Version` domain                                     | I dismissed stringly-typed `VersionMin/Max` as "accepted tradeoff" without actually designing the alternative. Hand-waving, not architecture.                   |~~ done at 8ef645f
-~~| 7 | Final `golangci-lint fmt` gate before declaring done                   | Ran it once mid-session; the uncommitted README diff proves I didn't close the loop.                                                                            |~~ done — fmt clean and idempotent since
+| #  | Item | Why it matters                                                         |
+| -- | ---- | ---------------------------------------------------------------------- |
+| ~~ | 1    | `CHANGELOG.md` entry for the rename + doc fixes                        |
+| ~~ | 2    | Annotate the now-lying `docs/status/2026-07-19_*.md`                   |
+| ~~ | 3    | `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md` |
+| ~~ | 4    | BDD tests (Ginkgo) for the fluent chain                                |
+| ~~ | 5    | `deduplicate-code` / `docs-health` delegation                          |
+| ~~ | 6    | Sketching a typed `Version` domain                                     |
+| ~~ | 7    | Final `golangci-lint fmt` gate before declaring done                   |
 
 ---
 
@@ -195,20 +195,20 @@ by later sessions on 2026-07-26. The rename (`GoVersionRange` → `VersionRange`
 and retype (`string` → `*Version`) it describes shipped and were then
 superseded once more by the panic-free refactor (`8ef645f`). Item-by-item:
 
-| Item (this report) | Claim                                                                  | Status                                                                                                                           | Commit    |
-| ------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- |
-~~| §c.1               | `CHANGELOG.md` entry for the rename + doc fixes                        | DONE — `CHANGELOG.md` `[Unreleased]` now documents every breaking change                                                         | `6220ac3` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.2               | Annotate the now-lying `docs/status/2026-07-19_*.md`                   | DONE — `## Resolution (2026-07-26)` appendix added (and re-updated for the panic-free change)                                    | `d7905c8` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.3               | `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md` | DONE — all four created and kept current                                                                                         | `6220ac3` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.4 / §f.16       | BDD tests (Ginkgo) for the fluent chain                                | DONE — stdlib `TestBehavior_*` suite (NOT Ginkgo; zero-dep contract)                                                             | `1093c03` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.5               | `deduplicate-code` / `docs-health` delegation                          | DONE — art-dupl reported 0 clone groups; `docs-health` run across sessions                                                       | `3d770cf` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.6 / §f.14-15    | Sketching a typed `Version` domain                                     | DONE — `Version{Major,Minor,Patch}` shipped; inversion enforcement later moved to `Validate()` (panic-free)                      | `1a1819e` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §c.7               | Final `golangci-lint fmt` gate                                         | DONE — `golangci-lint fmt` drift check wired into CI (`.github/workflows/ci.yml`)                                                | `25cc06d` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §f.18              | Add a `PolicySpec.Validate()` method?                                  | DONE — `Validate() *InvertedVersionRangeError` (structural version-range invariant only)                                         | `392f3f8` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §f.19              | Add `Example*` test functions                                          | DONE — `ExampleBan`, `ExampleBan_versionRange`, `ExampleCompanion`, `ExampleVersion`, `ExamplePolicySpec_Validate`, `ExampleCVE` | `02caad9` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §f.33              | Rename dishonest `CompanionOnly bool` to a typed `Mode` enum           | DONE — `ModeBan` / `ModeCompanionOnly`                                                                                           | `3d770cf` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §f.41              | `CVEs []string` → typed `CVE` with validation                          | DONE — branded `CVE` + `NewCVE` validating `CVE-YYYY-NNNN`                                                                       | `250fcf3` |~~ done — appendix record (verified in-tree 2026-12-19)
-~~| §f.42              | `Alternatives []string` vs `Replacement{...}` — consolidate            | DONE — `Alternatives` is now `[]Replacement` (no information loss)                                                               | `3d770cf` |~~ done — appendix record (verified in-tree 2026-12-19)
+| Item (this report) | Claim           | Status                                                                 | Commit                                                                                                                           |
+| ------------------ | --------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| ~~                 | §c.1            | `CHANGELOG.md` entry for the rename + doc fixes                        | DONE — `CHANGELOG.md` `[Unreleased]` now documents every breaking change                                                         |
+| ~~                 | §c.2            | Annotate the now-lying `docs/status/2026-07-19_*.md`                   | DONE — `## Resolution (2026-07-26)` appendix added (and re-updated for the panic-free change)                                    |
+| ~~                 | §c.3            | `docs/DOMAIN_LANGUAGE.md`, `FEATURES.md`, `TODO_LIST.md`, `ROADMAP.md` | DONE — all four created and kept current                                                                                         |
+| ~~                 | §c.4 / §f.16    | BDD tests (Ginkgo) for the fluent chain                                | DONE — stdlib `TestBehavior_*` suite (NOT Ginkgo; zero-dep contract)                                                             |
+| ~~                 | §c.5            | `deduplicate-code` / `docs-health` delegation                          | DONE — art-dupl reported 0 clone groups; `docs-health` run across sessions                                                       |
+| ~~                 | §c.6 / §f.14-15 | Sketching a typed `Version` domain                                     | DONE — `Version{Major,Minor,Patch}` shipped; inversion enforcement later moved to `Validate()` (panic-free)                      |
+| ~~                 | §c.7            | Final `golangci-lint fmt` gate                                         | DONE — `golangci-lint fmt` drift check wired into CI (`.github/workflows/ci.yml`)                                                |
+| ~~                 | §f.18           | Add a `PolicySpec.Validate()` method?                                  | DONE — `Validate() *InvertedVersionRangeError` (structural version-range invariant only)                                         |
+| ~~                 | §f.19           | Add `Example*` test functions                                          | DONE — `ExampleBan`, `ExampleBan_versionRange`, `ExampleCompanion`, `ExampleVersion`, `ExamplePolicySpec_Validate`, `ExampleCVE` |
+| ~~                 | §f.33           | Rename dishonest `CompanionOnly bool` to a typed `Mode` enum           | DONE — `ModeBan` / `ModeCompanionOnly`                                                                                           |
+| ~~                 | §f.41           | `CVEs []string` → typed `CVE` with validation                          | DONE — branded `CVE` + `NewCVE` validating `CVE-YYYY-NNNN`                                                                       |
+| ~~                 | §f.42           | `Alternatives []string` vs `Replacement{...}` — consolidate            | DONE — `Alternatives` is now `[]Replacement` (no information loss)                                                               |
 
 ### Question resolutions
 

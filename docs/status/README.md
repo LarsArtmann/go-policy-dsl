@@ -7,8 +7,8 @@ a session, gets its items dispositioned (docs-health annotate), and is then
 
 ## Live reports
 
-| Report | Session | Status |
-| ------ | ------- | ------ |
+| Report                                                                                                       | Session                                                                    | Status                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | [2026-12-19_18-42_docs-health-audit-v040-docs-sync.md](2026-12-19_18-42_docs-health-audit-v040-docs-sync.md) | docs-health AUDIT: v0.4.0 docs sync, GitHub release fix, TODO_LIST rebuild | §f items routed to TODO_LIST [T20–T27]/ROADMAP; archive candidates: the archive ritual itself ([T26]) closed same day |
 
 ## Archived
